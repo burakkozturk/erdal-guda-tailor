@@ -1,0 +1,126 @@
+/* ConfiguratorAccordion — shared accordion shell for all configurators.
+   Uses cfg- prefix so it doesn't conflict with the jc- / tc- variants. */
+
+.cfg-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.cfg-accordionItem {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: white;
+  overflow: hidden;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.cfg-accordionItem.open {
+  border-color: #d0d0d0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.cfg-accordionHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #555;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.cfg-accordionHeader:hover {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+.cfg-accordionItem.open .cfg-accordionHeader {
+  color: #1a1a2e;
+}
+
+.cfg-accordionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Icon slot — empty for now, ready for SVG icons later. */
+.cfg-accordionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.cfg-accordionChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.12s;
+}
+
+.cfg-accordionItem.open .cfg-accordionChevron {
+  transform: rotate(180deg);
+  color: #1a1a2e;
+}
+
+.cfg-accordionContent {
+  border-top: 1px solid #efefef;
+  background: #fafafa;
+}
+
+/* -----------------------------------------------------------------------
+   Dark theme overrides
+   --------------------------------------------------------------------- */
+
+[data-theme="admin"] .cfg-accordionItem {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+[data-theme="admin"] .cfg-accordionItem.open {
+  border-color: var(--border-focus);
+  box-shadow: none;
+}
+
+[data-theme="admin"] .cfg-accordionHeader {
+  color: var(--text-muted);
+}
+
+[data-theme="admin"] .cfg-accordionHeader:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="admin"] .cfg-accordionItem.open .cfg-accordionHeader {
+  color: var(--text-primary);
+}
+
+[data-theme="admin"] .cfg-accordionChevron {
+  color: var(--text-faint);
+}
+
+[data-theme="admin"] .cfg-accordionItem.open .cfg-accordionChevron {
+  color: var(--accent);
+}
+
+[data-theme="admin"] .cfg-accordionContent {
+  background: var(--bg-card);
+  border-top-color: var(--border);
+}

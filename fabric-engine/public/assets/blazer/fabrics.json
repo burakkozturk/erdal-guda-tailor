@@ -1,0 +1,191 @@
+[
+  {
+    "key": "custom-siyah-velvet",
+    "fabricId": "custom_siyah_velvet",
+    "label": "siyah velvet",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_siyah_velvet.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri-melenj",
+    "fabricId": "custom_gri_melenj",
+    "label": "Gri Melenj",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri_melenj.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-kahverengi-velvet",
+    "fabricId": "custom_kahverengi_velvet",
+    "label": "Kahverengi Velvet",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_kahverengi_velvet.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-lacivert-baklava-desen",
+    "fabricId": "custom_lacivert_baklava_desen",
+    "label": "Lacivert Baklava Desen",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_lacivert_baklava_desen.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-mavi-izgili",
+    "fabricId": "custom_mavi_izgili",
+    "label": "Mavi Çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_mavi_izgili.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-beyaz",
+    "fabricId": "custom_beyaz",
+    "label": "beyaz",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_beyaz.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-k-rm-z-izgili",
+    "fabricId": "custom_k_rm_z_izgili",
+    "label": "Kırmızı çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_k_rm_z_izgili.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri",
+    "fabricId": "custom_gri",
+    "label": "gri",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri1",
+    "fabricId": "custom_gri1",
+    "label": "gri1",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri1.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-byeaz-izgili",
+    "fabricId": "custom_byeaz_izgili",
+    "label": "byeaz çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_byeaz_izgili.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri3",
+    "fabricId": "custom_gri3",
+    "label": "gri3",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri3.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri4",
+    "fabricId": "custom_gri4",
+    "label": "gri4",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri4.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri5",
+    "fabricId": "custom_gri5",
+    "label": "gri5",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri5.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-kahve-velvet",
+    "fabricId": "custom_kahve_velvet",
+    "label": "Kahve velvet",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_kahve_velvet.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-mavi-izgili-002",
+    "fabricId": "custom_mavi_izgili_002",
+    "label": "Mavi çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_mavi_izgili_002.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-mavi2",
+    "fabricId": "custom_mavi2",
+    "label": "Mavi2",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_mavi2.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri8",
+    "fabricId": "custom_gri8",
+    "label": "Gri8",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri8.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-beyaz-izigili",
+    "fabricId": "custom_beyaz_izigili",
+    "label": "Beyaz Çizigili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_beyaz_izigili.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-yatay-izgili",
+    "fabricId": "custom_yatay_izgili",
+    "label": "yatay çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_yatay_izgili.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-laci",
+    "fabricId": "custom_laci",
+    "label": "Laci",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_laci.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-beyaz-izgili-101",
+    "fabricId": "custom_beyaz_izgili_101",
+    "label": "Beyaz Çizgili 101",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_beyaz_izgili_101.png",
+    "color": null,
+    "garmentType": "blazer"
+  }
+]

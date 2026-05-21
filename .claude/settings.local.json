@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/burakozturk/Desktop/**)",
+      "Read(//Users/burakozturk/Desktop/Burak/**)",
+      "Bash(python3 fabric_generator.py)",
+      "Bash(npx tsc *)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -m json.tool)",
+      "Bash(node *)",
+      "Bash(sed -n '63,67p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(sed -n '280,287p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(sed -n '345,430p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(sed -n '526,622p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(sed -n '718,845p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(sed -n '943,958p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(sed -n '1064,1079p' /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/fabric_generator.py)",
+      "Bash(mvn compile *)",
+      "Bash(python3 *)",
+      "Bash(echo \"---EXIT: $?---\")",
+      "Bash(sed -n '69,98p' /Users/burakozturk/Desktop/Burak/erdalguda/frontend/src/components/VestConfigurator.tsx)",
+      "Bash(sed -n '60,80p' /Users/burakozturk/Desktop/Burak/erdalguda/frontend/src/components/PantConfigurator.tsx)",
+      "Bash(cp /Users/burakozturk/Desktop/bugrahoca/vest/vestfabricblending.py /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/vestfabricblending.py)",
+      "Bash(cp /Users/burakozturk/Desktop/bugrahoca/pant/pantfabricblending.py /Users/burakozturk/Desktop/Burak/erdalguda/fabric-engine/pantfabricblending.py)",
+      "Bash(xargs -I{} echo \"files with _fabric suffix: {}\")",
+      "Bash(grep *)",
+      "Bash(echo \"---exit:$?\")",
+      "Bash(npx vite *)",
+      "Bash(echo \"---vite exit:$?\")",
+      "Bash(mvn -q compile)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(npm run *)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(PGPASSWORD=change_me psql -h localhost -U postgres -d erdal_guda_tailor -c \"SELECT COUNT\\(*\\) AS before_count FROM fabrics;\")",
+      "Bash(PGPASSWORD=change_me psql -h localhost -U postgres -d erdal_guda_tailor -c \"TRUNCATE TABLE fabrics RESTART IDENTITY CASCADE;\")",
+      "Bash(PGPASSWORD=change_me psql -h localhost -U postgres -d erdal_guda_tailor -c \"SELECT COUNT\\(*\\) AS after_count FROM fabrics;\")"
+    ]
+  }
+}
