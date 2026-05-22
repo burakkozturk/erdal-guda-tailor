@@ -1,133 +1,154 @@
 {
   "garment": "blazer",
   "assetRoot": "/assets/blazer",
-  "generatedFrom": "blazer_master_assets_config.json",
   "categories": {
     "base": [
       {
-        "id": "interior+espalda_abajo+length_long",
+        "id": "base-0",
+        "category": "base",
+        "file": "base/bottom_double_breasted+length_long.png",
+        "src": "/assets/blazer/base/bottom_double_breasted+length_long.png",
+        "zIndex": 102,
+        "kind": "base",
+        "options": {
+          "breastStyle": "double",
+          "bodyPart": "bottom",
+          "length": "long"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "base-1",
+        "category": "base",
+        "file": "base/bottom_mao+length_long.png",
+        "src": "/assets/blazer/base/bottom_mao+length_long.png",
+        "zIndex": 102,
+        "kind": "base",
+        "options": {
+          "breastStyle": "mao",
+          "bodyPart": "bottom",
+          "length": "long"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "base-2",
+        "category": "base",
+        "file": "base/bottom_single_breasted+length_long+hemline_open.png",
+        "src": "/assets/blazer/base/bottom_single_breasted+length_long+hemline_open.png",
+        "zIndex": 102,
+        "kind": "base",
+        "options": {
+          "breastStyle": "single",
+          "bodyPart": "bottom",
+          "length": "long",
+          "hemline": "open"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "base-3",
         "category": "base",
         "file": "base/interior+espalda_abajo+length_long.png",
         "src": "/assets/blazer/base/interior+espalda_abajo+length_long.png",
-        "zIndex": 45,
+        "zIndex": 100,
         "kind": "base",
         "options": {
           "bodyPart": "espalda_abajo",
           "length": "long"
         },
-        "fabricDependent": false
+        "fabricDependent": false,
+        "zones": []
       },
       {
-        "id": "interior+espalda_arriba",
+        "id": "base-4",
         "category": "base",
         "file": "base/interior+espalda_arriba.png",
         "src": "/assets/blazer/base/interior+espalda_arriba.png",
-        "zIndex": 104,
+        "zIndex": 100,
         "kind": "base",
         "options": {
           "bodyPart": "espalda_arriba"
         },
-        "fabricDependent": true
+        "fabricDependent": false,
+        "zones": []
       },
       {
-        "id": "negra",
+        "id": "base-back-espalda-arriba",
         "category": "base",
-        "file": "base/negra.png",
-        "src": "/assets/blazer/base/negra.png",
+        "file": "base/interior+back+espalda_arriba.png",
+        "src": "/assets/blazer/base/interior+back+espalda_arriba.png",
         "zIndex": 105,
         "kind": "base",
         "options": {
-          "bodyPart": "negra"
+          "bodyPart": "back_espalda_arriba"
         },
-        "fabricDependent": true
+        "fabricDependent": false,
+        "zones": []
       },
       {
-        "id": "interior+espalda_arriba_mao",
+        "id": "base-5",
         "category": "base",
         "file": "base/interior+espalda_arriba_mao.png",
         "src": "/assets/blazer/base/interior+espalda_arriba_mao.png",
-        "zIndex": 120,
+        "zIndex": 100,
         "kind": "base",
         "options": {
           "bodyPart": "espalda_arriba_mao"
         },
-        "fabricDependent": true
+        "fabricDependent": false,
+        "zones": []
       },
       {
-        "id": "interior+sleeves",
+        "id": "base-6",
         "category": "base",
         "file": "base/interior+sleeves.png",
         "src": "/assets/blazer/base/interior+sleeves.png",
-        "zIndex": 120,
+        "zIndex": 100,
         "kind": "base",
         "options": {
           "bodyPart": "sleeves"
         },
-        "fabricDependent": true
+        "fabricDependent": true,
+        "zones": []
       },
       {
-        "id": "negra_mao",
+        "id": "base-7",
+        "category": "base",
+        "file": "base/negra.png",
+        "src": "/assets/blazer/base/negra.png",
+        "zIndex": 100,
+        "kind": "base",
+        "options": {
+          "bodyPart": "negra"
+        },
+        "fabricDependent": false,
+        "zones": []
+      },
+      {
+        "id": "base-8",
         "category": "base",
         "file": "base/negra_mao.png",
         "src": "/assets/blazer/base/negra_mao.png",
-        "zIndex": 120,
+        "zIndex": 100,
         "kind": "base",
         "options": {
           "bodyPart": "negra_mao"
         },
-        "fabricDependent": true
-      },
-      {
-        "id": "bottom_double_breasted+length_long",
-        "category": "base",
-        "file": "base/bottom_double_breasted+length_long.png",
-        "src": "/assets/blazer/base/bottom_double_breasted+length_long.png",
-        "zIndex": 130,
-        "kind": "base",
-        "options": {
-          "bodyPart": "bottom",
-          "breastStyle": "double",
-          "length": "long"
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "bottom_mao+length_long",
-        "category": "base",
-        "file": "base/bottom_mao+length_long.png",
-        "src": "/assets/blazer/base/bottom_mao+length_long.png",
-        "zIndex": 130,
-        "kind": "base",
-        "options": {
-          "bodyPart": "bottom",
-          "breastStyle": "mao",
-          "length": "long"
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "bottom_single_breasted+length_long+hemline_open",
-        "category": "base",
-        "file": "base/bottom_single_breasted+length_long+hemline_open.png",
-        "src": "/assets/blazer/base/bottom_single_breasted+length_long+hemline_open.png",
-        "zIndex": 130,
-        "kind": "base",
-        "options": {
-          "bodyPart": "bottom",
-          "breastStyle": "single",
-          "length": "long",
-          "hemline": "open"
-        },
-        "fabricDependent": true
+        "fabricDependent": false,
+        "zones": []
       }
     ],
     "lapels": [
       {
-        "id": "neck_double_breasted+buttons_2+lapel_medium+style_lapel_notch",
+        "id": "lapel-double-2btn-medium-notch-neck_double_breasted+buttons_2+lapel_medium+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_medium+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_medium+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -232,7 +253,7 @@
                 345
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -373,16 +394,16 @@
                 419
               ]
             ],
-            "rotation": 23
+            "rotation": -23.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_medium+style_lapel_peak",
+        "id": "lapel-double-2btn-medium-peak-neck_double_breasted+buttons_2+lapel_medium+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_medium+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_medium+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -491,7 +512,7 @@
                 345
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -592,16 +613,16 @@
                 419
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_medium+style_lapel_round",
+        "id": "lapel-double-2btn-medium-shawl-neck_double_breasted+buttons_2+lapel_medium+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_medium+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_medium+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -694,7 +715,7 @@
                 342
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -787,16 +808,16 @@
                 412
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_narrow+style_lapel_notch",
+        "id": "lapel-double-2btn-narrow-notch-neck_double_breasted+buttons_2+lapel_narrow+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_narrow+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_narrow+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -873,7 +894,7 @@
                 68
               ]
             ],
-            "rotation": -23
+            "rotation": 23.0
           },
           {
             "polygon": [
@@ -986,16 +1007,16 @@
                 416
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_narrow+style_lapel_peak",
+        "id": "lapel-double-2btn-narrow-peak-neck_double_breasted+buttons_2+lapel_narrow+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_narrow+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_narrow+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -1076,7 +1097,7 @@
                 107
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -1169,16 +1190,16 @@
                 419
               ]
             ],
-            "rotation": 23
+            "rotation": -23.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_narrow+style_lapel_round",
+        "id": "lapel-double-2btn-narrow-shawl-neck_double_breasted+buttons_2+lapel_narrow+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_narrow+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_narrow+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -1251,7 +1272,7 @@
                 65
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -1368,16 +1389,16 @@
                 423
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch",
+        "id": "lapel-double-2btn-wide-notch-neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -1482,7 +1503,7 @@
                 120
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -1579,16 +1600,32 @@
                 411
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak",
+        "id": "lapel-double-2btn-wide-notch-breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "double",
+          "buttonCount": 2,
+          "lapelWidth": "wide",
+          "lapelStyle": "notch"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-double-2btn-wide-peak-neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -1665,7 +1702,7 @@
                 115
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -1754,16 +1791,32 @@
                 417
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_2+lapel_wide+style_lapel_round",
+        "id": "lapel-double-2btn-wide-peak-breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "double",
+          "buttonCount": 2,
+          "lapelWidth": "wide",
+          "lapelStyle": "peak"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-double-2btn-wide-shawl-neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -1848,7 +1901,7 @@
                 65
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -1953,16 +2006,32 @@
                 406
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_medium+style_lapel_notch",
+        "id": "lapel-double-2btn-wide-shawl-breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "double",
+          "buttonCount": 2,
+          "lapelWidth": "wide",
+          "lapelStyle": "shawl"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-double-4btn-medium-notch-neck_double_breasted+buttons_4+lapel_medium+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_medium+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_medium+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -2043,7 +2112,7 @@
                 287
               ]
             ],
-            "rotation": -23
+            "rotation": 23.0
           },
           {
             "polygon": [
@@ -2136,16 +2205,16 @@
                 350
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_medium+style_lapel_peak",
+        "id": "lapel-double-4btn-medium-peak-neck_double_breasted+buttons_4+lapel_medium+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_medium+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_medium+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -2222,7 +2291,7 @@
                 114
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -2299,16 +2368,16 @@
                 354
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_medium+style_lapel_round",
+        "id": "lapel-double-4btn-medium-shawl-neck_double_breasted+buttons_4+lapel_medium+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_medium+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_medium+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -2381,7 +2450,7 @@
                 60
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -2458,16 +2527,16 @@
                 350
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_narrow+style_lapel_notch",
+        "id": "lapel-double-4btn-narrow-notch-neck_double_breasted+buttons_4+lapel_narrow+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_narrow+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_narrow+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -2540,7 +2609,7 @@
                 125
               ]
             ],
-            "rotation": -26
+            "rotation": 26.0
           },
           {
             "polygon": [
@@ -2621,16 +2690,16 @@
                 353
               ]
             ],
-            "rotation": 28
+            "rotation": -28.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_narrow+style_lapel_peak",
+        "id": "lapel-double-4btn-narrow-peak-neck_double_breasted+buttons_4+lapel_narrow+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_narrow+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_narrow+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -2707,7 +2776,7 @@
                 110
               ]
             ],
-            "rotation": -26
+            "rotation": 26.0
           },
           {
             "polygon": [
@@ -2784,16 +2853,16 @@
                 348
               ]
             ],
-            "rotation": 28
+            "rotation": -28.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_narrow+style_lapel_round",
+        "id": "lapel-double-4btn-narrow-shawl-neck_double_breasted+buttons_4+lapel_narrow+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_narrow+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_narrow+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -2882,7 +2951,7 @@
                 60
               ]
             ],
-            "rotation": -27
+            "rotation": 27.0
           },
           {
             "polygon": [
@@ -2963,16 +3032,16 @@
                 347
               ]
             ],
-            "rotation": 25
+            "rotation": -25.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_wide+style_lapel_notch",
+        "id": "lapel-double-4btn-wide-notch-neck_double_breasted+buttons_4+lapel_wide+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_wide+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_wide+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -3049,7 +3118,7 @@
                 115
               ]
             ],
-            "rotation": -33
+            "rotation": 33.0
           },
           {
             "polygon": [
@@ -3134,16 +3203,16 @@
                 353
               ]
             ],
-            "rotation": 33
+            "rotation": -33.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_wide+style_lapel_peak",
+        "id": "lapel-double-4btn-wide-peak-neck_double_breasted+buttons_4+lapel_wide+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_wide+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_wide+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -3228,7 +3297,7 @@
                 117
               ]
             ],
-            "rotation": -35
+            "rotation": 35.0
           },
           {
             "polygon": [
@@ -3325,16 +3394,16 @@
                 350
               ]
             ],
-            "rotation": 29
+            "rotation": -29.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_4+lapel_wide+style_lapel_round",
+        "id": "lapel-double-4btn-wide-shawl-neck_double_breasted+buttons_4+lapel_wide+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_4+lapel_wide+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_4+lapel_wide+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -3411,7 +3480,7 @@
                 60
               ]
             ],
-            "rotation": -33
+            "rotation": 33.0
           },
           {
             "polygon": [
@@ -3500,16 +3569,16 @@
                 353
               ]
             ],
-            "rotation": 35
+            "rotation": -35.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_medium+style_lapel_notch",
+        "id": "lapel-double-6btn-medium-notch-neck_double_breasted+buttons_6+lapel_medium+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_medium+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_medium+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -3602,7 +3671,7 @@
                 117
               ]
             ],
-            "rotation": -31
+            "rotation": 31.0
           },
           {
             "polygon": [
@@ -3695,16 +3764,16 @@
                 356
               ]
             ],
-            "rotation": 32
+            "rotation": -32.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_medium+style_lapel_peak",
+        "id": "lapel-double-6btn-medium-peak-neck_double_breasted+buttons_6+lapel_medium+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_medium+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_medium+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -3777,7 +3846,7 @@
                 119
               ]
             ],
-            "rotation": -27
+            "rotation": 27.0
           },
           {
             "polygon": [
@@ -3866,16 +3935,16 @@
                 351
               ]
             ],
-            "rotation": 27
+            "rotation": -27.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_medium+style_lapel_round",
+        "id": "lapel-double-6btn-medium-shawl-neck_double_breasted+buttons_6+lapel_medium+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_medium+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_medium+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -3972,7 +4041,7 @@
                 63
               ]
             ],
-            "rotation": -28
+            "rotation": 28.0
           },
           {
             "polygon": [
@@ -4045,16 +4114,16 @@
                 356
               ]
             ],
-            "rotation": 28
+            "rotation": -28.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_narrow+style_lapel_notch",
+        "id": "lapel-double-6btn-narrow-notch-neck_double_breasted+buttons_6+lapel_narrow+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_narrow+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_narrow+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -4147,7 +4216,7 @@
                 64
               ]
             ],
-            "rotation": -28
+            "rotation": 28.0
           },
           {
             "polygon": [
@@ -4252,16 +4321,16 @@
                 341
               ]
             ],
-            "rotation": 32
+            "rotation": -32.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_narrow+style_lapel_peak",
+        "id": "lapel-double-6btn-narrow-peak-neck_double_breasted+buttons_6+lapel_narrow+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_narrow+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_narrow+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -4346,7 +4415,7 @@
                 117
               ]
             ],
-            "rotation": -24
+            "rotation": 24.0
           },
           {
             "polygon": [
@@ -4427,16 +4496,16 @@
                 357
               ]
             ],
-            "rotation": 26
+            "rotation": -26.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_narrow+style_lapel_round",
+        "id": "lapel-double-6btn-narrow-shawl-neck_double_breasted+buttons_6+lapel_narrow+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_narrow+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_narrow+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -4529,7 +4598,7 @@
                 83
               ]
             ],
-            "rotation": -24
+            "rotation": 24.0
           },
           {
             "polygon": [
@@ -4634,16 +4703,16 @@
                 350
               ]
             ],
-            "rotation": 29
+            "rotation": -29.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_wide+style_lapel_notch",
+        "id": "lapel-double-6btn-wide-notch-neck_double_breasted+buttons_6+lapel_wide+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_wide+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_wide+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -4736,7 +4805,7 @@
                 122
               ]
             ],
-            "rotation": -26
+            "rotation": 26.0
           },
           {
             "polygon": [
@@ -4845,16 +4914,16 @@
                 352
               ]
             ],
-            "rotation": 32
+            "rotation": -32.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_wide+style_lapel_peak",
+        "id": "lapel-double-6btn-wide-peak-neck_double_breasted+buttons_6+lapel_wide+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_wide+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_wide+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -4939,7 +5008,7 @@
                 122
               ]
             ],
-            "rotation": -33
+            "rotation": 33.0
           },
           {
             "polygon": [
@@ -5036,16 +5105,16 @@
                 357
               ]
             ],
-            "rotation": 36
+            "rotation": -36.0
           }
         ]
       },
       {
-        "id": "neck_double_breasted+buttons_6+lapel_wide+style_lapel_round",
+        "id": "lapel-double-6btn-wide-shawl-neck_double_breasted+buttons_6+lapel_wide+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_double_breasted+buttons_6+lapel_wide+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_double_breasted+buttons_6+lapel_wide+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "double",
@@ -5158,7 +5227,7 @@
                 55
               ]
             ],
-            "rotation": -37
+            "rotation": 37.0
           },
           {
             "polygon": [
@@ -5247,19 +5316,21 @@
                 353
               ]
             ],
-            "rotation": 32
+            "rotation": -32.0
           }
         ]
       },
       {
-        "id": "neck_mao",
+        "id": "lapel-mao-neck_mao.png",
         "category": "lapels",
         "file": "lapels/neck_mao.png",
         "src": "/assets/blazer/lapels/neck_mao.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
-          "breastStyle": "mao"
+          "breastStyle": "mao",
+          "buttonCount": 0,
+          "lapelStyle": "mao"
         },
         "fabricDependent": true,
         "zones": [
@@ -5318,7 +5389,7 @@
                 70
               ]
             ],
-            "rotation": 16
+            "rotation": 16.0
           },
           {
             "polygon": [
@@ -5379,16 +5450,16 @@
                 109
               ]
             ],
-            "rotation": -16
+            "rotation": -16.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_medium+style_lapel_notch",
+        "id": "lapel-single-1btn-medium-notch-neck_single_breasted+buttons_1+lapel_medium+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_medium+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_medium+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -5469,7 +5540,7 @@
                 118
               ]
             ],
-            "rotation": -20
+            "rotation": 20.0
           },
           {
             "polygon": [
@@ -5566,16 +5637,16 @@
                 390
               ]
             ],
-            "rotation": 20
+            "rotation": -20.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_medium+style_lapel_peak",
+        "id": "lapel-single-1btn-medium-peak-neck_single_breasted+buttons_1+lapel_medium+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_medium+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_medium+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -5664,7 +5735,7 @@
                 114
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -5753,16 +5824,16 @@
                 401
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_medium+style_lapel_round",
+        "id": "lapel-single-1btn-medium-shawl-neck_single_breasted+buttons_1+lapel_medium+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_medium+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_medium+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -5883,7 +5954,7 @@
                 63
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -5984,16 +6055,16 @@
                 386
               ]
             ],
-            "rotation": 23
+            "rotation": -23.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_narrow+style_lapel_notch",
+        "id": "lapel-single-1btn-narrow-notch-neck_single_breasted+buttons_1+lapel_narrow+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_narrow+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_narrow+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -6094,7 +6165,7 @@
                 118
               ]
             ],
-            "rotation": 0
+            "rotation": 0.0
           },
           {
             "polygon": [
@@ -6203,16 +6274,16 @@
                 396
               ]
             ],
-            "rotation": 19
+            "rotation": -19.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_narrow+style_lapel_peak",
+        "id": "lapel-single-1btn-narrow-peak-neck_single_breasted+buttons_1+lapel_narrow+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_narrow+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_narrow+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -6313,7 +6384,7 @@
                 108
               ]
             ],
-            "rotation": -20
+            "rotation": 20.0
           },
           {
             "polygon": [
@@ -6398,16 +6469,16 @@
                 384
               ]
             ],
-            "rotation": 20
+            "rotation": -20.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_narrow+style_lapel_round",
+        "id": "lapel-single-1btn-narrow-shawl-neck_single_breasted+buttons_1+lapel_narrow+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_narrow+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_narrow+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -6508,7 +6579,7 @@
                 61
               ]
             ],
-            "rotation": -20
+            "rotation": 20.0
           },
           {
             "polygon": [
@@ -6589,16 +6660,16 @@
                 396
               ]
             ],
-            "rotation": 20
+            "rotation": -20.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch",
+        "id": "lapel-single-1btn-wide-notch-neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -6703,7 +6774,7 @@
                 59
               ]
             ],
-            "rotation": -23
+            "rotation": 23.0
           },
           {
             "polygon": [
@@ -6788,16 +6859,32 @@
                 383
               ]
             ],
-            "rotation": 24
+            "rotation": -24.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak",
+        "id": "lapel-single-1btn-wide-notch-breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "single",
+          "buttonCount": 1,
+          "lapelWidth": "wide",
+          "lapelStyle": "notch"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-single-1btn-wide-peak-neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -6926,7 +7013,7 @@
                 124
               ]
             ],
-            "rotation": -23
+            "rotation": 23.0
           },
           {
             "polygon": [
@@ -7039,16 +7126,32 @@
                 394
               ]
             ],
-            "rotation": 26
+            "rotation": -26.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_1+lapel_wide+style_lapel_round",
+        "id": "lapel-single-1btn-wide-peak-breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "single",
+          "buttonCount": 1,
+          "lapelWidth": "wide",
+          "lapelStyle": "peak"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-single-1btn-wide-shawl-neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -7185,7 +7288,7 @@
                 61
               ]
             ],
-            "rotation": -20
+            "rotation": 20.0
           },
           {
             "polygon": [
@@ -7270,16 +7373,32 @@
                 396
               ]
             ],
-            "rotation": 20
+            "rotation": -20.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_medium+style_lapel_notch",
+        "id": "lapel-single-1btn-wide-shawl-breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "single",
+          "buttonCount": 1,
+          "lapelWidth": "wide",
+          "lapelStyle": "shawl"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-single-2btn-medium-notch-neck_single_breasted+buttons_2+lapel_medium+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_medium+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_medium+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -7372,7 +7491,7 @@
                 124
               ]
             ],
-            "rotation": -20
+            "rotation": 20.0
           },
           {
             "polygon": [
@@ -7457,16 +7576,16 @@
                 370
               ]
             ],
-            "rotation": 20
+            "rotation": -20.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_medium+style_lapel_peak",
+        "id": "lapel-single-2btn-medium-peak-neck_single_breasted+buttons_2+lapel_medium+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_medium+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_medium+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -7547,7 +7666,7 @@
                 113
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -7640,16 +7759,16 @@
                 375
               ]
             ],
-            "rotation": 24
+            "rotation": -24.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_medium+style_lapel_round",
+        "id": "lapel-single-2btn-medium-shawl-neck_single_breasted+buttons_2+lapel_medium+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_medium+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_medium+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -7766,7 +7885,7 @@
                 57
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -7867,16 +7986,16 @@
                 376
               ]
             ],
-            "rotation": 23
+            "rotation": -23.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_narrow+style_lapel_notch",
+        "id": "lapel-single-2btn-narrow-notch-neck_single_breasted+buttons_2+lapel_narrow+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_narrow+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_narrow+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -7969,7 +8088,7 @@
                 118
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -8066,16 +8185,16 @@
                 380
               ]
             ],
-            "rotation": 23
+            "rotation": -23.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_narrow+style_lapel_peak",
+        "id": "lapel-single-2btn-narrow-peak-neck_single_breasted+buttons_2+lapel_narrow+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_narrow+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_narrow+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -8168,7 +8287,7 @@
                 110
               ]
             ],
-            "rotation": -22
+            "rotation": 22.0
           },
           {
             "polygon": [
@@ -8257,16 +8376,16 @@
                 371
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_narrow+style_lapel_round",
+        "id": "lapel-single-2btn-narrow-shawl-neck_single_breasted+buttons_2+lapel_narrow+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_narrow+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_narrow+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -8371,7 +8490,7 @@
                 66
               ]
             ],
-            "rotation": -23
+            "rotation": 23.0
           },
           {
             "polygon": [
@@ -8480,16 +8599,16 @@
                 372
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch",
+        "id": "lapel-single-2btn-wide-notch-neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -8594,7 +8713,7 @@
                 120
               ]
             ],
-            "rotation": -25
+            "rotation": 25.0
           },
           {
             "polygon": [
@@ -8683,16 +8802,32 @@
                 374
               ]
             ],
-            "rotation": 25
+            "rotation": -25.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak",
+        "id": "lapel-single-2btn-wide-notch-breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "single",
+          "buttonCount": 2,
+          "lapelWidth": "wide",
+          "lapelStyle": "notch"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-single-2btn-wide-peak-neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -8801,7 +8936,7 @@
                 121
               ]
             ],
-            "rotation": -27
+            "rotation": 27.0
           },
           {
             "polygon": [
@@ -8918,16 +9053,32 @@
                 377
               ]
             ],
-            "rotation": 27
+            "rotation": -27.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_2+lapel_wide+style_lapel_round",
+        "id": "lapel-single-2btn-wide-peak-breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "single",
+          "buttonCount": 2,
+          "lapelWidth": "wide",
+          "lapelStyle": "peak"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-single-2btn-wide-shawl-neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -9048,7 +9199,7 @@
                 91
               ]
             ],
-            "rotation": -25
+            "rotation": 25.0
           },
           {
             "polygon": [
@@ -9145,16 +9296,32 @@
                 373
               ]
             ],
-            "rotation": 22
+            "rotation": -22.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_medium+style_lapel_notch",
+        "id": "lapel-single-2btn-wide-shawl-breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
+        "category": "lapels",
+        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
+        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
+        "zIndex": 112,
+        "kind": "neckWithBreastPocket",
+        "options": {
+          "breastStyle": "single",
+          "buttonCount": 2,
+          "lapelWidth": "wide",
+          "lapelStyle": "shawl"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "lapel-single-3btn-medium-notch-neck_single_breasted+buttons_3+lapel_medium+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_medium+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_medium+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -9239,7 +9406,7 @@
                 119
               ]
             ],
-            "rotation": -34
+            "rotation": 34.0
           },
           {
             "polygon": [
@@ -9324,16 +9491,16 @@
                 299
               ]
             ],
-            "rotation": 34
+            "rotation": -34.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_medium+style_lapel_peak",
+        "id": "lapel-single-3btn-medium-peak-neck_single_breasted+buttons_3+lapel_medium+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_medium+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_medium+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -9430,7 +9597,7 @@
                 117
               ]
             ],
-            "rotation": -33
+            "rotation": 33.0
           },
           {
             "polygon": [
@@ -9519,16 +9686,16 @@
                 303
               ]
             ],
-            "rotation": 32
+            "rotation": -32.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_medium+style_lapel_round",
+        "id": "lapel-single-3btn-medium-shawl-neck_single_breasted+buttons_3+lapel_medium+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_medium+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_medium+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -9621,7 +9788,7 @@
                 62
               ]
             ],
-            "rotation": -30
+            "rotation": 30.0
           },
           {
             "polygon": [
@@ -9698,16 +9865,16 @@
                 295
               ]
             ],
-            "rotation": 30
+            "rotation": -30.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_narrow+style_lapel_notch",
+        "id": "lapel-single-3btn-narrow-notch-neck_single_breasted+buttons_3+lapel_narrow+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_narrow+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_narrow+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -9788,7 +9955,7 @@
                 115
               ]
             ],
-            "rotation": -32
+            "rotation": 32.0
           },
           {
             "polygon": [
@@ -9877,16 +10044,16 @@
                 296
               ]
             ],
-            "rotation": 32
+            "rotation": -32.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_narrow+style_lapel_peak",
+        "id": "lapel-single-3btn-narrow-peak-neck_single_breasted+buttons_3+lapel_narrow+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_narrow+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_narrow+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -9975,7 +10142,7 @@
                 112
               ]
             ],
-            "rotation": -32
+            "rotation": 32.0
           },
           {
             "polygon": [
@@ -10064,16 +10231,16 @@
                 298
               ]
             ],
-            "rotation": 33
+            "rotation": -33.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_narrow+style_lapel_round",
+        "id": "lapel-single-3btn-narrow-shawl-neck_single_breasted+buttons_3+lapel_narrow+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_narrow+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_narrow+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -10150,7 +10317,7 @@
                 63
               ]
             ],
-            "rotation": -29
+            "rotation": 29.0
           },
           {
             "polygon": [
@@ -10227,16 +10394,16 @@
                 296
               ]
             ],
-            "rotation": 29
+            "rotation": -29.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_wide+style_lapel_notch",
+        "id": "lapel-single-3btn-wide-notch-neck_single_breasted+buttons_3+lapel_wide+style_lapel_notch.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_wide+style_lapel_notch.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_wide+style_lapel_notch.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -10321,7 +10488,7 @@
                 118
               ]
             ],
-            "rotation": -36
+            "rotation": 36.0
           },
           {
             "polygon": [
@@ -10414,16 +10581,16 @@
                 303
               ]
             ],
-            "rotation": 36
+            "rotation": -36.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_wide+style_lapel_peak",
+        "id": "lapel-single-3btn-wide-peak-neck_single_breasted+buttons_3+lapel_wide+style_lapel_peak.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_wide+style_lapel_peak.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_wide+style_lapel_peak.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -10504,7 +10671,7 @@
                 119
               ]
             ],
-            "rotation": -36
+            "rotation": 36.0
           },
           {
             "polygon": [
@@ -10589,16 +10756,16 @@
                 298
               ]
             ],
-            "rotation": 36
+            "rotation": -36.0
           }
         ]
       },
       {
-        "id": "neck_single_breasted+buttons_3+lapel_wide+style_lapel_round",
+        "id": "lapel-single-3btn-wide-shawl-neck_single_breasted+buttons_3+lapel_wide+style_lapel_round.png",
         "category": "lapels",
         "file": "lapels/neck_single_breasted+buttons_3+lapel_wide+style_lapel_round.png",
         "src": "/assets/blazer/lapels/neck_single_breasted+buttons_3+lapel_wide+style_lapel_round.png",
-        "zIndex": 119,
+        "zIndex": 110,
         "kind": "neck",
         "options": {
           "breastStyle": "single",
@@ -10691,7 +10858,7 @@
                 61
               ]
             ],
-            "rotation": -27
+            "rotation": 27.0
           },
           {
             "polygon": [
@@ -10780,253 +10947,98 @@
                 298
               ]
             ],
-            "rotation": 27
+            "rotation": -27.0
           }
         ]
-      },
-      {
-        "id": "breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "double",
-          "buttonCount": 2,
-          "lapelWidth": "wide",
-          "lapelStyle": "notch",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "double",
-          "buttonCount": 2,
-          "lapelWidth": "wide",
-          "lapelStyle": "peak",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_round",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_double_breasted+buttons_2+lapel_wide+style_lapel_round.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "double",
-          "buttonCount": 2,
-          "lapelWidth": "wide",
-          "lapelStyle": "shawl",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_notch.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "single",
-          "buttonCount": 1,
-          "lapelWidth": "wide",
-          "lapelStyle": "notch",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_peak.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "single",
-          "buttonCount": 1,
-          "lapelWidth": "wide",
-          "lapelStyle": "peak",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_round",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_1+lapel_wide+style_lapel_round.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "single",
-          "buttonCount": 1,
-          "lapelWidth": "wide",
-          "lapelStyle": "shawl",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_notch.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "single",
-          "buttonCount": 2,
-          "lapelWidth": "wide",
-          "lapelStyle": "notch",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_peak.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "single",
-          "buttonCount": 2,
-          "lapelWidth": "wide",
-          "lapelStyle": "peak",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_round",
-        "category": "lapels",
-        "file": "lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
-        "src": "/assets/blazer/lapels/breast_pocket_classic+neck_single_breasted+buttons_2+lapel_wide+style_lapel_round.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
-        "options": {
-          "breastStyle": "single",
-          "buttonCount": 2,
-          "lapelWidth": "wide",
-          "lapelStyle": "shawl",
-          "hasBreastPocket": true
-        },
-        "fabricDependent": true
       }
     ],
     "hip-pocket": [
       {
-        "id": "breast_pocket_classic",
+        "id": "hip-breast_pocket_classic-breast_pocket_classic.png",
         "category": "hip-pocket",
         "file": "hip-pocket/breast_pocket_classic.png",
         "src": "/assets/blazer/hip-pocket/breast_pocket_classic.png",
-        "zIndex": 150,
-        "kind": "neckWithBreastPocket",
+        "zIndex": 114,
+        "kind": "breastPocket",
         "options": {
           "hasBreastPocket": true
         },
-        "fabricDependent": true
+        "fabricDependent": true,
+        "zones": []
       },
       {
-        "id": "hip_pockets_double_welt+fit_slim",
-        "category": "hip-pocket",
-        "file": "hip-pocket/hip_pockets_double_welt+fit_slim.png",
-        "src": "/assets/blazer/hip-pocket/hip_pockets_double_welt+fit_slim.png",
-        "zIndex": 150,
-        "kind": "hipPocket",
-        "options": {
-          "pocketStyle": "double_welted",
-          "fit": "slim"
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "hip_pockets_double_welt+fit_slim+third",
+        "id": "hip-hip_pockets_double_welt-fit_slim-third-hip_pockets_double_welt+fit_slim+third.png",
         "category": "hip-pocket",
         "file": "hip-pocket/hip_pockets_double_welt+fit_slim+third.png",
         "src": "/assets/blazer/hip-pocket/hip_pockets_double_welt+fit_slim+third.png",
-        "zIndex": 150,
+        "zIndex": 114,
         "kind": "hipPocket",
         "options": {
           "pocketStyle": "double_welted",
           "fit": "slim",
           "third": true
         },
-        "fabricDependent": true
+        "fabricDependent": true,
+        "zones": []
       },
       {
-        "id": "hip_pockets_patched+fit_slim",
+        "id": "hip-hip_pockets_double_welt-fit_slim-hip_pockets_double_welt+fit_slim.png",
+        "category": "hip-pocket",
+        "file": "hip-pocket/hip_pockets_double_welt+fit_slim.png",
+        "src": "/assets/blazer/hip-pocket/hip_pockets_double_welt+fit_slim.png",
+        "zIndex": 114,
+        "kind": "hipPocket",
+        "options": {
+          "pocketStyle": "double_welted",
+          "fit": "slim"
+        },
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "hip-hip_pockets_patched-fit_slim-hip_pockets_patched+fit_slim.png",
         "category": "hip-pocket",
         "file": "hip-pocket/hip_pockets_patched+fit_slim.png",
         "src": "/assets/blazer/hip-pocket/hip_pockets_patched+fit_slim.png",
-        "zIndex": 150,
+        "zIndex": 114,
         "kind": "hipPocket",
         "options": {
           "pocketStyle": "patched",
           "fit": "slim"
         },
-        "fabricDependent": true
+        "fabricDependent": true,
+        "zones": []
       },
       {
-        "id": "hip_pockets_with_flap+fit_slim",
-        "category": "hip-pocket",
-        "file": "hip-pocket/hip_pockets_with_flap+fit_slim.png",
-        "src": "/assets/blazer/hip-pocket/hip_pockets_with_flap+fit_slim.png",
-        "zIndex": 150,
-        "kind": "hipPocket",
-        "options": {
-          "pocketStyle": "with_flap",
-          "fit": "slim"
-        },
-        "fabricDependent": true
-      },
-      {
-        "id": "hip_pockets_with_flap+fit_slim+third",
+        "id": "hip-hip_pockets_with_flap-fit_slim-third-hip_pockets_with_flap+fit_slim+third.png",
         "category": "hip-pocket",
         "file": "hip-pocket/hip_pockets_with_flap+fit_slim+third.png",
         "src": "/assets/blazer/hip-pocket/hip_pockets_with_flap+fit_slim+third.png",
-        "zIndex": 150,
+        "zIndex": 114,
         "kind": "hipPocket",
         "options": {
           "pocketStyle": "with_flap",
           "fit": "slim",
           "third": true
         },
-        "fabricDependent": true
+        "fabricDependent": true,
+        "zones": []
+      },
+      {
+        "id": "hip-hip_pockets_with_flap-fit_slim-hip_pockets_with_flap+fit_slim.png",
+        "category": "hip-pocket",
+        "file": "hip-pocket/hip_pockets_with_flap+fit_slim.png",
+        "src": "/assets/blazer/hip-pocket/hip_pockets_with_flap+fit_slim.png",
+        "zIndex": 114,
+        "kind": "hipPocket",
+        "options": {
+          "pocketStyle": "with_flap",
+          "fit": "slim"
+        },
+        "fabricDependent": true,
+        "zones": []
       }
     ],
     "misc": []
-  },
-  "totals": {
-    "byCategory": {
-      "base": 9,
-      "lapels": 64,
-      "hip-pocket": 6,
-      "misc": 0
-    },
-    "byKind": {
-      "base": 9,
-      "neck": 55,
-      "neckWithBreastPocket": 10,
-      "hipPocket": 5
-    },
-    "total": 79,
-    "withZones": 55,
-    "missingFiles": 0
   }
 }

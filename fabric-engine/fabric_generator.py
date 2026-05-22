@@ -93,9 +93,9 @@ SHIRT_ALPHA_THRESHOLD  = 8      # minimum alpha to count as visible for shirts
 # the "soft" reference produced.
 LIGHT_FABRIC_THRESHOLD       = 0.72   # mean fabric luminance in [0,1] that flips on the light branch
 LIGHT_FABRIC_STRENGTH_CAP    = 1.0    # shading_strength is capped to this when light branch is active
-LIGHT_FABRIC_DETAIL_CAP      = 0.08   # detail_blend is capped to this so the grey template doesn't desaturate the fabric
-LIGHT_FABRIC_CLIP_FLOOR      = 0.55   # lower bound applied to the shading multiplier
-LIGHT_FABRIC_CLIP_CEIL       = 1.25   # upper bound applied to the shading multiplier
+LIGHT_FABRIC_DETAIL_CAP      = 0.12   # detail_blend is capped to this so the grey template doesn't desaturate the fabric
+LIGHT_FABRIC_CLIP_FLOOR      = 0.20   # lower bound applied to the shading multiplier
+LIGHT_FABRIC_CLIP_CEIL       = 1.50   # upper bound applied to the shading multiplier
 LIGHT_FABRIC_SHOULDER_KNEE   = 0.92   # per-channel shaded values above this get exponential roll-off
 LIGHT_FABRIC_SHOULDER_CEIL   = 0.985  # asymptote of the soft shoulder (never reach pure white)
 
@@ -1464,6 +1464,173 @@ def generate_vest_layers(
             print(f"  [error] vest layer {entry['path']}: {exc}")
 
     return count
+
+
+# ---------------------------------------------------------------------------
+# Config-driven garment generation  (shared by blazer v2 and suit v2)
+# ---------------------------------------------------------------------------
+
+def _render_config_garment_layers(
+    fabric_pil: Image.Image,
+    fabric_id: str,
+    garment_root: Path,
+    config_name: str,
+    path_prefix: str,
+    garment_label: str,
+    shading_strength: float = SHADING_STRENGTH,
+    render_tile_size: int = RENDER_TILE_SIZE,
+) -> int:
+    """
+    Shared renderer for any garment whose asset layout is described by a
+    white_config.json file (blazer, suit, …).
+
+    Reads garment_root/<config_name>, collects every fabric=True layer across
+    base / lapels / hip-pocket (deduplicated by path), renders each with the
+    BLAZER profile, and writes to garment_root/generated/<fabric_id>/<rel_path>
+    where <rel_path> = layer["path"] with <path_prefix> stripped.
+    """
+    fabric_seamless = _shirt_make_seamless(
+        fabric_pil.convert("RGB"), overlap=SHIRT_SEAMLESS_OVERLAP
+    )
+
+    config_path = garment_root / config_name
+    with open(config_path) as fh:
+        cfg = json.load(fh)
+
+    seen: dict[str, dict] = {}
+    for entry in cfg.get("base", []):
+        if entry.get("fabric", False):
+            seen[entry["path"]] = entry
+    for lapel_data in cfg.get("lapels", {}).values():
+        for entry in lapel_data.get("layers", []):
+            if entry.get("fabric", False):
+                seen[entry["path"]] = entry
+    for pocket_data in cfg.get("hip-pocket", {}).values():
+        for entry in pocket_data.get("layers", []):
+            if entry.get("fabric", False):
+                seen[entry["path"]] = entry
+
+    profile = dict(RENDER_PROFILE_BLAZER)
+    profile["tile_size_px"] = int(render_tile_size)
+    profile["shading_strength"] = float(shading_strength)
+
+    base_fabric_layers = sorted(
+        [e for e in cfg.get("base", []) if e.get("fabric", False)],
+        key=lambda e: e["z"],
+    )
+    global_mean_lum: float | None = None
+    for ref_entry in base_fabric_layers:
+        rel_path = ref_entry["path"].replace(path_prefix, "", 1)
+        ref_path = garment_root / rel_path
+        if not ref_path.exists():
+            continue
+        ref_arr = np.array(Image.open(str(ref_path)).convert("RGBA"), dtype=np.float32) / 255.0
+        ref_vis = ref_arr[..., 3] > (profile["alpha_threshold"] / 255.0)
+        if not ref_vis.any():
+            continue
+        ref_rgb = ref_arr[..., :3]
+        ref_lum = (
+            0.2126 * ref_rgb[..., 0]
+            + 0.7152 * ref_rgb[..., 1]
+            + 0.0722 * ref_rgb[..., 2]
+        )
+        candidate = float(ref_lum[ref_vis].mean()) * 255.0
+        if candidate > 1.0:
+            global_mean_lum = candidate
+            break
+
+    swatch_dir = garment_root / "generated-swatches"
+    swatch_dir.mkdir(parents=True, exist_ok=True)
+    make_swatch(fabric_pil, swatch_dir / f"{fabric_id}.png")
+
+    out_root = garment_root / "generated" / fabric_id
+    out_root.mkdir(parents=True, exist_ok=True)
+
+    debug_dir = garment_root / "generated-fabrics" / fabric_id / "debug"
+    debug_dir.mkdir(parents=True, exist_ok=True)
+
+    lum_str = f"{global_mean_lum:.1f}" if global_mean_lum is not None else "auto"
+    print(
+        f"  [{garment_label}] tile={profile['tile_size_px']}px"
+        f"  detail_blend={profile['detail_blend']:.2f}"
+        f"  shading={profile['shading_strength']:.2f}"
+        f"  layers={len(seen)}  global_mean_lum={lum_str}"
+    )
+
+    count = 0
+    debug_emitted = False
+    for entry in seen.values():
+        rel_path = entry["path"].replace(path_prefix, "", 1)
+        template_path = garment_root / rel_path
+        if not template_path.exists():
+            print(f"  [warn] {garment_label} template missing: {template_path}")
+            continue
+
+        zones = None
+        if entry.get("zones"):
+            zones = [
+                {"polygon": [tuple(pt) for pt in z["polygon"]], "rotation": z["rotation"]}
+                for z in entry["zones"]
+            ]
+
+        output_path = out_root / rel_path
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        try:
+            apply_fabric_to_layer_v2(
+                template_path,
+                fabric_seamless,
+                output_path,
+                rotation=entry.get("rotation", 0),
+                zones=zones,
+                global_mean_lum=global_mean_lum,
+                debug_dir=debug_dir if not debug_emitted else None,
+                **profile,
+            )
+            debug_emitted = True
+            count += 1
+        except Exception as exc:
+            print(f"  [error] {garment_label} layer {entry['path']}: {exc}")
+
+    return count
+
+
+def generate_blazer_v2_layers(
+    fabric_pil: Image.Image,
+    fabric_id: str,
+    blazer_root: Path,
+    texture_detail_strength: float = TEXTURE_DETAIL_STRENGTH,
+    shading_strength: float = SHADING_STRENGTH,
+    render_tile_size: int = RENDER_TILE_SIZE,
+) -> int:
+    """Config-driven blazer renderer (reads blazer-white_config.json)."""
+    return _render_config_garment_layers(
+        fabric_pil, fabric_id, blazer_root,
+        config_name="blazer-white_config.json",
+        path_prefix="blazer/",
+        garment_label="blazer",
+        shading_strength=shading_strength,
+        render_tile_size=render_tile_size,
+    )
+
+
+def generate_suit_v2_layers(
+    fabric_pil: Image.Image,
+    fabric_id: str,
+    suit_root: Path,
+    texture_detail_strength: float = TEXTURE_DETAIL_STRENGTH,
+    shading_strength: float = SHADING_STRENGTH,
+    render_tile_size: int = RENDER_TILE_SIZE,
+) -> int:
+    """Config-driven suit renderer (reads suit-white_config.json)."""
+    return _render_config_garment_layers(
+        fabric_pil, fabric_id, suit_root,
+        config_name="suit-white_config.json",
+        path_prefix="suit/",
+        garment_label="suit",
+        shading_strength=shading_strength,
+        render_tile_size=render_tile_size,
+    )
 
 
 # ---------------------------------------------------------------------------

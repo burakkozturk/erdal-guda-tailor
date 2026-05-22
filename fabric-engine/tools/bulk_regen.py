@@ -43,6 +43,22 @@ PANT_ROOT   = ROOT / "public/assets/pant"
 # Targets keyed by short name. Each entry returns the directory the
 # generator writes into (so --skip-existing can short-circuit) and a
 # render function that takes (fabric_pil, fabric_id).
+def _gen_blazer(pil: Image.Image, fid: str) -> int:
+    return fabric_generator.generate_blazer_v2_layers(
+        fabric_pil=pil,
+        fabric_id=fid,
+        blazer_root=BLAZER_ROOT,
+    )
+
+
+def _gen_suit(pil: Image.Image, fid: str) -> int:
+    return fabric_generator.generate_suit_v2_layers(
+        fabric_pil=pil,
+        fabric_id=fid,
+        suit_root=SUIT_ROOT,
+    )
+
+
 def _gen_garment(garment_root: Path, canonical: str):
     def run(pil: Image.Image, fid: str) -> int:
         return fabric_generator.generate_garment_layers(
@@ -71,9 +87,9 @@ def _gen_pant(pil: Image.Image, fid: str) -> int:
 
 
 TARGETS: dict[str, tuple[Path, callable, Path | None]] = {
-    # name:    (output dir,                            renderer,                                    manifest sentinel)
-    "blazer":  (BLAZER_ROOT / "generated",             _gen_garment(BLAZER_ROOT, "blazer"),         BLAZER_ROOT / "manifest.json"),
-    "suit":    (SUIT_ROOT   / "generated",             _gen_garment(SUIT_ROOT,   "suit"),           SUIT_ROOT   / "manifest.json"),
+    # name:    (output dir,                            renderer,                                          config sentinel)
+    "blazer":  (BLAZER_ROOT / "generated",             _gen_blazer,                                       BLAZER_ROOT / "blazer-white_config.json"),
+    "suit":    (SUIT_ROOT   / "generated",             _gen_suit,                                     SUIT_ROOT   / "suit-white_config.json"),
     "tuxedo":  (TUXEDO_ROOT / "generated",             _gen_garment(TUXEDO_ROOT, "tuxedo"),         TUXEDO_ROOT / "manifest.json"),
     "vest":    (VEST_ROOT   / "generated",             _gen_vest,                                   VEST_ROOT   / "vest_config.json"),
     "pant":    (PANT_ROOT   / "generated",             _gen_pant,                                   PANT_ROOT   / "pant_config.json"),
