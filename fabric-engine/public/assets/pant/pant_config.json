@@ -17,7 +17,7 @@
       "path": "pants/base/base__z31__length_long+cut_regular.png",
       "z": 31,
       "fabric": true,
-      "rotation": 90,
+      "rotation": 0,
       "zones": [
         {
           "polygon": [
@@ -223,7 +223,7 @@
       "path": "pants/base/base__z33__front_pocket+diagonal.png",
       "z": 33,
       "fabric": true,
-      "rotation": 90,
+      "rotation": 0,
       "zones": null
     },
     {
@@ -247,7 +247,7 @@
           "path": "pants/fastening/centered/centered__z35__fastening_center+visible_button.png",
           "z": 35,
           "fabric": true,
-          "rotation": 90,
+          "rotation": 0,
           "zones": [
             {
               "polygon": [
@@ -307,7 +307,7 @@
           "path": "pants/fastening/no-button/no-button__z35__fastening_center+hidden_button.png",
           "z": 35,
           "fabric": true,
-          "rotation": 90,
+          "rotation": 0,
           "zones": [
             {
               "polygon": [
@@ -389,7 +389,7 @@
           "path": "pants/fastening/off-centered/off-centered__z35__fastening_moved+visible_button.png",
           "z": 35,
           "fabric": true,
-          "rotation": 90,
+          "rotation": 0,
           "zones": [
             {
               "polygon": [
@@ -465,7 +465,7 @@
           "path": "pants/fastening/off-centered-buttonless/off-centered-buttonless__z35__fastening_moved+hidden_button.png",
           "z": 35,
           "fabric": true,
-          "rotation": 90,
+          "rotation": 0,
           "zones": [
             {
               "polygon": [
@@ -534,7 +534,7 @@
           "path": "pants/pleats/double-pleated__z32__pleats_double.png",
           "z": 32,
           "fabric": true,
-          "rotation": 90,
+          "rotation": 0,
           "zones": [
             {
               "polygon": [
@@ -713,7 +713,7 @@
           "path": "pants/pleats/single-pleated__z32__pleats_single.png",
           "z": 32,
           "fabric": true,
-          "rotation": 90,
+          "rotation": 0,
           "zones": [
             {
               "polygon": [

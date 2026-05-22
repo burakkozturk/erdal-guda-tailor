@@ -187,5 +187,167 @@
     "swatchSrc": "/assets/blazer/generated-swatches/custom_beyaz_izgili_101.png",
     "color": null,
     "garmentType": "blazer"
+  },
+  {
+    "key": "custom-kumas",
+    "fabricId": "custom_kumas",
+    "label": "Kumas",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_kumas.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-izgili",
+    "fabricId": "custom_izgili",
+    "label": "Çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_izgili.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-i",
+    "fabricId": "custom_i",
+    "label": "çi",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_i.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-iz",
+    "fabricId": "custom_iz",
+    "label": "çiz",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_iz.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-izg",
+    "fabricId": "custom_izg",
+    "label": "çizg",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_izg.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme",
+    "fabricId": "custom_deneme",
+    "label": "deneme",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme1",
+    "fabricId": "custom_deneme1",
+    "label": "deneme1",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme1.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme2",
+    "fabricId": "custom_deneme2",
+    "label": "deneme2",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme2.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme3",
+    "fabricId": "custom_deneme3",
+    "label": "deneme3",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme3.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme4",
+    "fabricId": "custom_deneme4",
+    "label": "deneme4",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme4.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme5",
+    "fabricId": "custom_deneme5",
+    "label": "deneme5",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme5.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-d-eme",
+    "fabricId": "custom_d_eme",
+    "label": "döşeme",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_d_eme.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme6",
+    "fabricId": "custom_deneme6",
+    "label": "deneme6",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme6.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-d-eme2",
+    "fabricId": "custom_d_eme2",
+    "label": "döşeme2",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_d_eme2.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-deneme7",
+    "fabricId": "custom_deneme7",
+    "label": "deneme7",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_deneme7.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-d-eme3",
+    "fabricId": "custom_d_eme3",
+    "label": "döşeme3",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_d_eme3.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-denemeson",
+    "fabricId": "custom_denemeson",
+    "label": "denemeson",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_denemeson.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-d-emeson",
+    "fabricId": "custom_d_emeson",
+    "label": "döşemeson",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_d_emeson.png",
+    "color": null,
+    "garmentType": "blazer"
   }
 ]

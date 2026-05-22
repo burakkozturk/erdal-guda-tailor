@@ -139,7 +139,7 @@
                 290
               ]
             ],
-            "rotation": 118
+            "rotation": -118
           },
           {
             "polygon": [
@@ -298,7 +298,7 @@
             "interior_diagonal"
           ]
         },
-        "fabricDependent": true
+        "fabricDependent": false
       },
       {
         "id": "bottom_single_breasted+edge_diagonal",

@@ -285,14 +285,15 @@ async def generate_fabric(
         )
     garment_root, canonical = TAILORED_GARMENT_ROOTS[garment_type]
 
-    manifest_path = garment_root / "manifest.json"
-    if not manifest_path.exists():
+    _CONFIG_SENTINELS = {
+        "blazer": "blazer-white_config.json",
+        "suit":   "suit-white_config.json",
+    }
+    config_sentinel = garment_root / _CONFIG_SENTINELS.get(canonical, "manifest.json")
+    if not config_sentinel.exists():
         raise HTTPException(
             status_code=500,
-            detail=(
-                f"manifest.json not found at public/assets/{canonical}/. "
-                "Run: node tools/build-manifest.mjs"
-            ),
+            detail=f"Config not found: public/assets/{canonical}/{config_sentinel.name}",
         )
 
     fabrics: list = _load_json(FABRICS_JSON) if FABRICS_JSON.exists() else []
@@ -307,18 +308,29 @@ async def generate_fabric(
     # ---- save source image (under <garment>/generated-fabrics/<id>/) ----
     fabric_pil.save(source_dir / "source.png", "PNG")
 
-    # ---- render every fabricDependent layer in the manifest -------------
-    print(f"\n[generate] {canonical.upper()} fabric_id={fabric_id!r}  (manifest-driven)")
+    # ---- render every fabricDependent layer ---------------------------------
+    print(f"\n[generate] {canonical.upper()} fabric_id={fabric_id!r}")
     try:
-        generated_count = fabric_generator.generate_garment_layers(
-            fabric_pil=fabric_pil,
-            fabric_id=fabric_id,
-            garment_root=garment_root,
-            garment_type=canonical,
+        _clipped = dict(
             texture_detail_strength=float(np.clip(texture_detail_strength, 0, 1)),
             shading_strength=float(np.clip(shading_strength, 0, 1)),
             render_tile_size=int(np.clip(render_tile_size, 60, 600)),
         )
+        if canonical == "blazer":
+            generated_count = fabric_generator.generate_blazer_v2_layers(
+                fabric_pil=fabric_pil, fabric_id=fabric_id,
+                blazer_root=garment_root, **_clipped,
+            )
+        elif canonical == "suit":
+            generated_count = fabric_generator.generate_suit_v2_layers(
+                fabric_pil=fabric_pil, fabric_id=fabric_id,
+                suit_root=garment_root, **_clipped,
+            )
+        else:
+            generated_count = fabric_generator.generate_garment_layers(
+                fabric_pil=fabric_pil, fabric_id=fabric_id,
+                garment_root=garment_root, garment_type=canonical, **_clipped,
+            )
     except FileNotFoundError as exc:
         raise HTTPException(status_code=500, detail=str(exc))
     print(f"[generate] {canonical.upper()} done — {generated_count} layers written")
@@ -359,24 +371,40 @@ async def generate_fabric(
         (TUXEDO_ASSETS_ROOT, "tuxedo"),
     ]
     tuxedo_count = 0
+    _sibling_clipped = dict(
+        texture_detail_strength=clipped_detail,
+        shading_strength=clipped_shading,
+        render_tile_size=clipped_tile,
+    )
     for target_root, target_canonical in sibling_targets:
         if target_canonical == canonical:
             continue  # primary upload already wrote this one
-        if not (target_root / "manifest.json").exists():
-            continue
         print(f"[generate] cross-generating {target_canonical.upper()} layers for {fabric_id!r}")
         try:
-            sibling_count = fabric_generator.generate_garment_layers(
-                fabric_pil=fabric_pil,
-                fabric_id=fabric_id,
-                garment_root=target_root,
-                garment_type=target_canonical,
-                texture_detail_strength=clipped_detail,
-                shading_strength=clipped_shading,
-                render_tile_size=clipped_tile,
-            )
-            if target_canonical == "tuxedo":
-                tuxedo_count = sibling_count
+            if target_canonical == "blazer":
+                if not (target_root / "blazer-white_config.json").exists():
+                    continue
+                sibling_count = fabric_generator.generate_blazer_v2_layers(
+                    fabric_pil=fabric_pil, fabric_id=fabric_id,
+                    blazer_root=target_root, **_sibling_clipped,
+                )
+            elif target_canonical == "suit":
+                if not (target_root / "suit-white_config.json").exists():
+                    continue
+                sibling_count = fabric_generator.generate_suit_v2_layers(
+                    fabric_pil=fabric_pil, fabric_id=fabric_id,
+                    suit_root=target_root, **_sibling_clipped,
+                )
+            else:
+                if not (target_root / "manifest.json").exists():
+                    continue
+                sibling_count = fabric_generator.generate_garment_layers(
+                    fabric_pil=fabric_pil, fabric_id=fabric_id,
+                    garment_root=target_root, garment_type=target_canonical,
+                    **_sibling_clipped,
+                )
+                if target_canonical == "tuxedo":
+                    tuxedo_count = sibling_count
             print(f"[generate] {target_canonical.upper()} done — {sibling_count} layers written")
         except Exception as e:
             print(f"[generate] {target_canonical.upper()} generation failed: {e}")
