@@ -547,6 +547,65 @@
 }
 
 /* -----------------------------------------------------------------------
+   Suit configurator tabs
+   --------------------------------------------------------------------- */
+
+.suit-config-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.suit-config-tabList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 10px;
+  background: rgba(4, 14, 31, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.suit-config-tab {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.72);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.suit-config-tab:hover:not(:disabled) {
+  color: #fff;
+  border-color: rgba(212, 175, 55, 0.26);
+}
+
+.suit-config-tab.active {
+  color: #f9e8a8;
+  border-color: rgba(212, 175, 55, 0.54);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.08));
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.08) inset,
+    0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.suit-config-tabPanel {
+  min-width: 0;
+}
+
+/* -----------------------------------------------------------------------
    Responsive
    --------------------------------------------------------------------- */
 
@@ -683,4 +742,125 @@
 [data-theme="admin"] .jc-viewerCard {
   background: var(--bg-elevated);
   border-color: var(--border);
+}
+
+/* -----------------------------------------------------------------------
+   Premium configurator sidebar skin
+   --------------------------------------------------------------------- */
+
+.configurator-sidebar .jc-root {
+  gap: 14px;
+}
+
+.configurator-sidebar .jc-fabricBar,
+.configurator-sidebar .jc-styleBar,
+.configurator-sidebar .jc-optionGroup,
+.configurator-sidebar .cfg-accordionContent .jc-fabricBar,
+.configurator-sidebar .cfg-accordionContent .jc-styleBar,
+.configurator-sidebar .cfg-accordionContent .jc-optionGroup {
+  padding: 14px;
+}
+
+.configurator-sidebar .jc-fabricCards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.configurator-sidebar .jc-fabricCard {
+  border: 1px solid rgba(201, 169, 110, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 26px rgba(0, 0, 0, 0.14);
+  color: #f0ece4;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.configurator-sidebar .jc-fabricCard:hover:not(:disabled) {
+  border-color: rgba(201, 169, 110, 0.44);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(201, 169, 110, 0.08) inset,
+    0 18px 34px rgba(0, 0, 0, 0.2);
+}
+
+.configurator-sidebar .jc-fabricCard.active {
+  border-color: #c9a96e;
+  background:
+    linear-gradient(180deg, rgba(201, 169, 110, 0.18), rgba(201, 169, 110, 0.06)),
+    rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(201, 169, 110, 0.58) inset,
+    0 0 28px rgba(201, 169, 110, 0.22);
+}
+
+.configurator-sidebar .jc-fabricSwatch {
+  height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.configurator-sidebar .jc-fabricLabel,
+.configurator-sidebar .jc-styleButton,
+.configurator-sidebar .jc-optionButton {
+  color: #f0ece4;
+}
+
+.configurator-sidebar .jc-fabricLabel {
+  font-size: 0.78rem;
+  font-weight: 760;
+}
+
+.configurator-sidebar .jc-styleButton,
+.configurator-sidebar .jc-optionButton {
+  border-color: rgba(201, 169, 110, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.configurator-sidebar .jc-styleButton:hover:not(:disabled),
+.configurator-sidebar .jc-optionButton:hover:not(:disabled) {
+  border-color: rgba(201, 169, 110, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.configurator-sidebar .jc-styleButton.active,
+.configurator-sidebar .jc-optionButton.active {
+  border-color: #c9a96e;
+  background: rgba(201, 169, 110, 0.16);
+  color: #f8f0dd;
+  box-shadow: 0 0 20px rgba(201, 169, 110, 0.2);
+}
+
+.configurator-sidebar .jc-styleButton::before {
+  border-color: rgba(201, 169, 110, 0.36);
+}
+
+.configurator-sidebar .jc-styleButton.active::before {
+  background: #c9a96e;
+  border-color: #c9a96e;
+}
+
+.configurator-viewer-panel .jc-viewer-standalone {
+  min-height: 100%;
+}
+
+.configurator-viewer-panel .jc-viewer-standalone .jc-viewer {
+  height: min(82vh, 900px);
+  max-width: min(92%, 760px);
+}
+
+@media (max-width: 1023px) {
+  .configurator-viewer-panel .jc-viewer-standalone .jc-viewer {
+    height: min(48vh, 540px);
+    max-width: min(92vw, 520px);
+  }
 }

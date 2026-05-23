@@ -17,9 +17,8 @@ type Section = {
 };
 
 const sections: Section[] = [
-  { title: 'Üst Beden', from: 1, to: 27 },
-  { title: 'Sol Bacak', from: 28, to: 33 },
-  { title: 'Sağ Bacak', from: 34, to: 39 },
+  { title: 'Üst Beden', from: 1, to: 19 },
+  { title: 'Sağ Bacak', from: 20, to: 25 },
 ];
 
 function today() {
@@ -209,7 +208,7 @@ export function MeasurementsPage() {
         <div className="section-heading">
           <span className="eyebrow">Detaylı ölçü stüdyosu</span>
           <h2>Ölçüler</h2>
-          <p>Müşteri seçin, referans görseller eşliğinde 39 ölçüyü düzenli bir set olarak kaydedin.</p>
+          <p>Müşteri seçin, referans görseller eşliğinde 25 ölçüyü düzenli bir set olarak kaydedin.</p>
         </div>
         <button className="primary-button" type="button" onClick={() => startNewSet()}>Yeni Ölçü Seti</button>
       </div>

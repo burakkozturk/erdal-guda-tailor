@@ -78,8 +78,6 @@ public class ExpressRegistrationService {
         customer.setLastName(request.getLastName());
         customer.setPhone(request.getPhone());
         customer.setEmail(request.getEmail());
-        customer.setBirthDate(request.getBirthDate());
-        customer.setOccupation(request.getOccupation());
         customer.setHeightCm(request.getHeightCm());
         customer.setWeightKg(request.getWeightKg());
         customer.setAddress(request.getAddress());
@@ -108,6 +106,37 @@ public class ExpressRegistrationService {
         order.setCurrency(request.getCurrency() == null ? CurrencyType.TRY : request.getCurrency());
         order.setPaymentStatus(request.getPaymentStatus() == null ? OrderPaymentStatus.UNPAID : request.getPaymentStatus());
         order.setNotes(request.getNotes());
+        order.setJacketStyleKey(request.getJacketStyleKey());
+        order.setJacketLapelStyle(request.getJacketLapelStyle());
+        order.setJacketLapelWidth(request.getJacketLapelWidth());
+        order.setJacketPocketStyle(request.getJacketPocketStyle());
+        order.setJacketFabricKey(request.getJacketFabricKey());
+        order.setJacketFabricLabel(request.getJacketFabricLabel());
+        order.setShirtCollarStyle(request.getShirtCollarStyle());
+        order.setShirtCollarButtons(request.getShirtCollarButtons());
+        order.setShirtCuffStyle(request.getShirtCuffStyle());
+        order.setShirtFabricKey(request.getShirtFabricKey());
+        order.setShirtFabricLabel(request.getShirtFabricLabel());
+        order.setTuxedoStyle(request.getTuxedoStyle());
+        order.setTuxedoLapelStyle(request.getTuxedoLapelStyle());
+        order.setTuxedoLapelWidth(request.getTuxedoLapelWidth());
+        order.setTuxedoPocketStyle(request.getTuxedoPocketStyle());
+        order.setTuxedoFabricKey(request.getTuxedoFabricKey());
+        order.setTuxedoFabricLabel(request.getTuxedoFabricLabel());
+        order.setVestLapelStyle(request.getVestLapelStyle());
+        order.setVestPocketStyle(request.getVestPocketStyle());
+        order.setVestFabricKey(request.getVestFabricKey());
+        order.setVestFabricLabel(request.getVestFabricLabel());
+        order.setPantFasteningStyle(request.getPantFasteningStyle());
+        order.setPantPleatStyle(request.getPantPleatStyle());
+        order.setPantFabricKey(request.getPantFabricKey());
+        order.setPantFabricLabel(request.getPantFabricLabel());
+        order.setJacketFit(request.getJacketFit());
+        order.setJacketVent(request.getJacketVent());
+        order.setShirtFit(request.getShirtFit());
+        order.setPantFit(request.getPantFit());
+        order.setPantLegStyle(request.getPantLegStyle());
+        order.setPantDrape(request.getPantDrape());
         return order;
     }
 }

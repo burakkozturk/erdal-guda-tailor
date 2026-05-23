@@ -40,6 +40,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from s3_assets import upload_generated_tree, upload_swatch
+
 # NOTE: vest_blender.py and pant_blender.py are kept as standalone reference
 # CLI scripts (mirrors of bugrahoca's blenders) but are no longer imported —
 # generate_vest_layers / generate_pant_layers route through the canonical
@@ -978,7 +980,8 @@ def generate_garment_layers(
     # ---- 5. Swatch (96px thumbnail) ----------------------------------------
     swatch_dir = garment_root / "generated-swatches"
     swatch_dir.mkdir(parents=True, exist_ok=True)
-    make_swatch(fabric_pil, swatch_dir / f"{fabric_id}.png")
+    swatch_path = swatch_dir / f"{fabric_id}.png"
+    make_swatch(fabric_pil, swatch_path)
 
     # ---- 6. Output root for this fabric ------------------------------------
     out_root = garment_root / "generated" / fabric_id
@@ -1050,6 +1053,8 @@ def generate_garment_layers(
         f"  passthrough_skipped={skipped_passthrough}"
         f"  missing_skipped={skipped_missing}"
     )
+    upload_generated_tree(garment_type, fabric_id, out_root)
+    upload_swatch(garment_type, fabric_id, swatch_path)
     return count
 
 
@@ -1161,7 +1166,8 @@ def generate_shirt_layers(
     # Save swatch
     swatch_dir = shirts_root / "generated-swatches"
     swatch_dir.mkdir(parents=True, exist_ok=True)
-    make_swatch(fabric_pil, swatch_dir / f"{fabric_id}.png")
+    swatch_path = swatch_dir / f"{fabric_id}.png"
+    make_swatch(fabric_pil, swatch_path)
 
     # Generate each unique fabric layer
     output_dir = shirts_root / "generated" / fabric_id
@@ -1203,6 +1209,8 @@ def generate_shirt_layers(
         except Exception as exc:
             print(f"  [error] shirt layer {layer['path']}: {exc}")
 
+    upload_generated_tree("shirts", fabric_id, output_dir)
+    upload_swatch("shirts", fabric_id, swatch_path)
     return count
 
 
@@ -1336,6 +1344,8 @@ def generate_tuxedo_layers(
         except Exception as exc:
             print(f"  [error] tuxedo {filename}: {exc}")
 
+    upload_generated_tree("tuxedo", fabric_id, output_dir)
+
     # texture_detail_strength is accepted for back-compat with main.py but no
     # longer drives a build_material step here — kept in the signature so
     # callers don't break, but explicitly silenced for the linter.
@@ -1416,9 +1426,8 @@ def generate_vest_layers(
 
     swatch_dir = vest_root / "generated-swatches"
     swatch_dir.mkdir(parents=True, exist_ok=True)
-    fabric_pil.resize((120, 120), Image.Resampling.LANCZOS).save(
-        swatch_dir / f"{fabric_id}.png"
-    )
+    swatch_path = swatch_dir / f"{fabric_id}.png"
+    fabric_pil.resize((120, 120), Image.Resampling.LANCZOS).save(swatch_path)
 
     out_dir = vest_root / "generated" / fabric_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1463,6 +1472,8 @@ def generate_vest_layers(
         except Exception as exc:
             print(f"  [error] vest layer {entry['path']}: {exc}")
 
+    upload_generated_tree("vest", fabric_id, out_dir)
+    upload_swatch("vest", fabric_id, swatch_path)
     return count
 
 
@@ -1541,7 +1552,8 @@ def _render_config_garment_layers(
 
     swatch_dir = garment_root / "generated-swatches"
     swatch_dir.mkdir(parents=True, exist_ok=True)
-    make_swatch(fabric_pil, swatch_dir / f"{fabric_id}.png")
+    swatch_path = swatch_dir / f"{fabric_id}.png"
+    make_swatch(fabric_pil, swatch_path)
 
     out_root = garment_root / "generated" / fabric_id
     out_root.mkdir(parents=True, exist_ok=True)
@@ -1592,6 +1604,8 @@ def _render_config_garment_layers(
         except Exception as exc:
             print(f"  [error] {garment_label} layer {entry['path']}: {exc}")
 
+    upload_generated_tree(garment_label, fabric_id, out_root)
+    upload_swatch(garment_label, fabric_id, swatch_path)
     return count
 
 
@@ -1696,9 +1710,8 @@ def generate_pant_layers(
 
     swatch_dir = pant_root / "generated-swatches"
     swatch_dir.mkdir(parents=True, exist_ok=True)
-    fabric_pil.resize((120, 120), Image.Resampling.LANCZOS).save(
-        swatch_dir / f"{fabric_id}.png"
-    )
+    swatch_path = swatch_dir / f"{fabric_id}.png"
+    fabric_pil.resize((120, 120), Image.Resampling.LANCZOS).save(swatch_path)
 
     out_dir = pant_root / "generated" / fabric_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1743,6 +1756,8 @@ def generate_pant_layers(
         except Exception as exc:
             print(f"  [error] pant layer {entry['path']}: {exc}")
 
+    upload_generated_tree("pant", fabric_id, out_dir)
+    upload_swatch("pant", fabric_id, swatch_path)
     return count
 
 

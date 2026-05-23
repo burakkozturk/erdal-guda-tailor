@@ -116,8 +116,8 @@ export function DashboardPage() {
       <section className="admin-page-header dashboard-hero">
         <div>
           <span className="eyebrow">Yönetici görünümü</span>
-          <h2>Yönetici Paneli</h2>
-          <p>Atölye, müşteri ve üretim hattının genel performansını takip edin.</p>
+          <h2>Atölye Komuta Merkezi</h2>
+          <p>Atölye, müşteri ve üretim hattının genel performansını tek ekrandan takip edin.</p>
           <p className="dashboard-role-line">Hoş geldiniz, {user?.fullName ?? 'Erdal Güda'}</p>
         </div>
         <div className="dashboard-hero-actions">
@@ -327,7 +327,7 @@ export function DashboardPage() {
                 <article className="recent-customer-card" key={customer.id}>
                   <strong>{customer.fullName}</strong>
                   <span>{customer.phone ?? '-'}</span>
-                  <small>{customer.occupation ?? 'Meslek bilgisi yok'} · {formatDateTime(customer.createdAt)}</small>
+                  <small>{formatDateTime(customer.createdAt)}</small>
                 </article>
               ))}
             </div>

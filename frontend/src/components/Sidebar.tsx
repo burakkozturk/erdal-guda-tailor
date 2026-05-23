@@ -26,7 +26,12 @@ const navigationItems: NavigationItem[] = [
   { label: 'Ayarlar', path: '/admin/settings', roles: ['ADMIN'] },
 ];
 
-export function Sidebar() {
+type SidebarProps = {
+  isMobileOpen?: boolean;
+  onMobileClose?: () => void;
+};
+
+export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
   const { user, hasRole, logout } = useAuth();
   const visibleItems = navigationItems.filter((item) => {
     const roleAllowed = !item.roles || hasRole(...item.roles);
@@ -35,48 +40,57 @@ export function Sidebar() {
   });
 
   return (
-    <aside className="sidebar">
-      <div className="brand-block">
-        <span className="brand-mark">
-          <img src={logo} alt="Erdal Güda" />
-        </span>
-        <div>
-          <strong>Erdal Güda</strong>
-          <span>Atölye Yönetimi</span>
+    <>
+      <button
+        type="button"
+        className={isMobileOpen ? 'sidebar-backdrop open' : 'sidebar-backdrop'}
+        aria-label="Menüyü kapat"
+        onClick={onMobileClose}
+      />
+      <aside className={isMobileOpen ? 'sidebar mobile-open' : 'sidebar'}>
+        <div className="brand-block">
+          <span className="brand-mark">
+            <img src={logo} alt="Erdal Güda" />
+          </span>
+          <div>
+            <strong>Erdal Güda</strong>
+            <span>Atölye Yönetimi</span>
+          </div>
         </div>
-      </div>
 
-      {user && (
-        <div className="sidebar-user-block">
-          <span>Oturum</span>
-          <strong>{user.fullName}</strong>
-          <small>{user.roleLabel}</small>
-          <small>{user.username}</small>
-        </div>
-      )}
+        {user && (
+          <div className="sidebar-user-block">
+            <span>Oturum</span>
+            <strong>{user.fullName}</strong>
+            <small>{user.roleLabel}</small>
+            <small>{user.username}</small>
+          </div>
+        )}
 
-      <div className="sidebar-label">Atölye modülleri</div>
-      <nav className="sidebar-nav" aria-label="Admin navigasyonu">
-        {visibleItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-          >
-            {item.label}
+        <div className="sidebar-label">Atölye modülleri</div>
+        <nav className="sidebar-nav" aria-label="Admin navigasyonu">
+          {visibleItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+              onClick={onMobileClose}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <span>Web sitesi</span>
+          <NavLink className="website-link" to="/" onClick={onMobileClose}>
+            Web Sitesini Gör
           </NavLink>
-        ))}
-      </nav>
-
-      <div className="sidebar-footer">
-        <span>Web sitesi</span>
-        <NavLink className="website-link" to="/">
-          Web Sitesini Gör
-        </NavLink>
-        <button className="sidebar-logout-button" type="button" onClick={logout}>
-          Çıkış Yap
-        </button>
-      </div>
-    </aside>
+          <button className="sidebar-logout-button" type="button" onClick={logout}>
+            Çıkış Yap
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }

@@ -16,6 +16,8 @@ public interface ProductionJobRepository extends JpaRepository<ProductionJob, Lo
 
     Optional<ProductionJob> findByRelatedOrderId(Long relatedOrderId);
 
+    List<ProductionJob> findAllByRelatedOrderId(Long relatedOrderId);
+
     Optional<ProductionJob> findTopByOrderByIdDesc();
 
     boolean existsByJobNumber(String jobNumber);

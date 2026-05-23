@@ -6,7 +6,6 @@ public record RecentCustomerResponse(
     Long id,
     String fullName,
     String phone,
-    String occupation,
     LocalDateTime createdAt
 ) {
 }

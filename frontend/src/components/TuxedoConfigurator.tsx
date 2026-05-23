@@ -3,7 +3,26 @@ import { getFabrics } from '../api/fabricApi';
 import type { FabricResponse } from '../api/fabricApi';
 import type { TuxedoConfig, TuxedoStyle, LapelStyle, LapelWidth, PocketStyle } from '../types/tuxedo';
 import { ConfiguratorAccordion } from './ConfiguratorAccordion';
+import { IconChoiceGroup, type IconChoiceOption } from './IconChoiceCard';
+import {
+  JACKET_BUTTON_ICONS,
+  JACKET_LAPEL_STYLE_ICONS,
+  JACKET_LAPEL_WIDTH_ICONS,
+  JACKET_POCKET_ICONS,
+} from '../data/configuratorIcons';
+import {
+  JACKET_LAPEL_WIDTH_LABELS,
+  LAPEL_STYLE_LABELS as SHARED_LAPEL_STYLE_LABELS,
+  POCKET_STYLE_LABELS as SHARED_POCKET_STYLE_LABELS,
+  TUXEDO_STYLE_LABELS,
+} from '../data/configuratorLabels';
+import { generatedLayerUrl } from '../data/assetUrls';
+import {
+  useBackgroundImagePreload,
+  useViewerImageLoading,
+} from '../hooks/useConfiguratorImageLoading';
 import './TuxedoConfigurator.css';
+import PremiumViewerLoader from './PremiumViewerLoader';
 
 // ---------------------------------------------------------------------------
 // Manifest types — match the shape produced by tools/build-manifest.mjs.
@@ -32,6 +51,11 @@ interface ManifestLayer {
   fabricDependent?: boolean;
 }
 
+// Bump this whenever fabric_generator.py regenerates the per-fabric variants.
+// Cache-buster query string forces the browser to refetch generated PNGs
+// instead of serving a stale cached copy.
+const FABRIC_ASSET_VERSION = 4;
+
 interface TuxedoManifest {
   garment: string;
   assetRoot?: string;
@@ -46,8 +70,10 @@ interface TuxedoManifest {
 interface ViewerLayer {
   key: string;
   src: string;
+  file: string;
   zIndex: number;
   isPants: boolean;
+  fabricDependent: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -55,31 +81,31 @@ interface ViewerLayer {
 // ---------------------------------------------------------------------------
 
 const STYLE_LABELS: Record<TuxedoStyle, string> = {
-  single_breasted_1: 'Tek Sıra 1 Düğme',
-  single_breasted_2: 'Tek Sıra 2 Düğme',
-  double_breasted_2: 'Çift Sıra 2 Düğme',
-  double_breasted_4: 'Çift Sıra 4 Düğme',
-  double_breasted_6: 'Çift Sıra 6 Düğme',
+  single_breasted_1: TUXEDO_STYLE_LABELS.single_breasted_1,
+  single_breasted_2: TUXEDO_STYLE_LABELS.single_breasted_2,
+  double_breasted_2: TUXEDO_STYLE_LABELS.double_breasted_2,
+  double_breasted_4: TUXEDO_STYLE_LABELS.double_breasted_4,
+  double_breasted_6: TUXEDO_STYLE_LABELS.double_breasted_6,
 };
 
 const LAPEL_STYLE_LABELS: Record<LapelStyle, string> = {
-  notch: 'Çentikli',
-  peak:  'Sivri',
-  shawl: 'Şal',
+  notch: SHARED_LAPEL_STYLE_LABELS.notch,
+  peak:  SHARED_LAPEL_STYLE_LABELS.peak,
+  shawl: SHARED_LAPEL_STYLE_LABELS.shawl,
 };
 
 const LAPEL_WIDTH_LABELS: Record<LapelWidth, string> = {
-  narrow: 'Dar',
-  medium: 'Orta',
-  wide:   'Geniş',
+  narrow: JACKET_LAPEL_WIDTH_LABELS.narrow,
+  medium: JACKET_LAPEL_WIDTH_LABELS.medium,
+  wide:   JACKET_LAPEL_WIDTH_LABELS.wide,
 };
 
 const POCKET_STYLE_LABELS: Record<PocketStyle, string> = {
-  no_pocket:         'Cepsiz',
-  double_welt:       'Çift Welt',
-  double_welt_third: 'Çift Welt ×3',
-  with_flap:         'Kapaklı',
-  with_flap_third:   'Kapaklı ×3',
+  no_pocket:         SHARED_POCKET_STYLE_LABELS.no_pocket,
+  double_welt:       SHARED_POCKET_STYLE_LABELS.double_welt,
+  double_welt_third: SHARED_POCKET_STYLE_LABELS.double_welt_third,
+  with_flap:         SHARED_POCKET_STYLE_LABELS.with_flap,
+  with_flap_third:   SHARED_POCKET_STYLE_LABELS.with_flap_third,
 };
 
 const ALL_STYLES: TuxedoStyle[] = [
@@ -158,13 +184,10 @@ function buildLayers(config: TuxedoConfig, manifest: TuxedoManifest): ViewerLaye
   const { pocketStyle: wantPocketStyle, third: wantThird } =
     tuxedoPocketToManifest(config.pocketStyle);
 
-  // fabricId reserved for future fabric-generated layer routing
-  // const fabricId = config.fabricKey || '';
-
   function srcFor(layer: ManifestLayer): string {
-    // Always use the static asset path from the manifest.
-    // layer.src is already '/assets/tuxedo/...' as baked by build-manifest;
-    // fall back to constructing from layer.file if src is missing.
+    // Bare template path. The per-fabric overlay is rendered separately
+    // on top of this in the viewer (see render block below), so a missing
+    // per-fabric PNG leaves the template visible as a defensive fallback.
     return layer.src || `/assets/tuxedo/${layer.file}`;
   }
 
@@ -172,8 +195,10 @@ function buildLayers(config: TuxedoConfig, manifest: TuxedoManifest): ViewerLaye
     return {
       key: `${layer.zIndex}_${layer.file}`,
       src: srcFor(layer),
+      file: layer.file,
       zIndex: layer.zIndex,
       isPants,
+      fabricDependent: layer.fabricDependent ?? false,
     };
   }
 
@@ -311,6 +336,48 @@ export default function TuxedoConfigurator({
     return buildLayers(value, manifest);
   }, [manifest, value]);
 
+  // Map selected fabricKey → fabricId for per-fabric PNG routing. The
+  // TuxedoConfigurator stores the fabricId directly in value.fabricKey on
+  // click, but we still validate it against the loaded fabric list so a
+  // stale persisted value doesn't generate broken URLs.
+  const activeFabricId = useMemo(
+    () => fabrics.find((f) => f.fabricId === value.fabricKey)?.fabricId ?? null,
+    [fabrics, value.fabricKey],
+  );
+
+  const viewerImageUrls = useMemo(() => (
+    layers.flatMap((layer) => {
+      if (activeFabricId && layer.fabricDependent) {
+        return [
+          layer.src,
+          generatedLayerUrl('tuxedo', activeFabricId, layer.file, FABRIC_ASSET_VERSION),
+        ];
+      }
+      return [layer.src];
+    })
+  ), [activeFabricId, layers]);
+  const viewerLoading = useViewerImageLoading(viewerImageUrls);
+
+  const backgroundPreloadUrls = useMemo(() => {
+    const fabricIds = fabrics
+      .map((fabric) => fabric.fabricId)
+      .filter((fabricId): fabricId is string => Boolean(fabricId && fabricId !== activeFabricId))
+      .slice(0, 6);
+    const layerFiles = layers
+      .filter((layer) => layer.fabricDependent)
+      .sort((a, b) => {
+        const aBase = a.file.toLowerCase().includes('base') ? 0 : 1;
+        const bBase = b.file.toLowerCase().includes('base') ? 0 : 1;
+        return aBase - bBase || a.zIndex - b.zIndex;
+      })
+      .map((layer) => layer.file);
+
+    return fabricIds.flatMap((fabricId) => (
+      layerFiles.map((file) => generatedLayerUrl('tuxedo', fabricId, file, FABRIC_ASSET_VERSION))
+    ));
+  }, [activeFabricId, fabrics, layers]);
+  useBackgroundImagePreload(backgroundPreloadUrls);
+
   // ---------------------------------------------------------------------------
   // Reusable JSX blocks
   // ---------------------------------------------------------------------------
@@ -347,75 +414,79 @@ export default function TuxedoConfigurator({
     </div>
   ) : null;
 
+  // Icon-card options. TuxedoStyle encodes both breast-style and button-count
+  // ('single_breasted_1' → single+1) — we map to the shared jacket button
+  // icons so the look matches Suit/Jacket. The layer composition function
+  // `buildLayers` still consumes these state values as-is.
+  function tuxedoStyleIcon(style: TuxedoStyle): string | undefined {
+    const m = style.match(/^(single|double)_breasted_(\d)$/);
+    if (!m) return undefined;
+    const key = `${m[1]}-${m[2]}` as keyof typeof JACKET_BUTTON_ICONS;
+    return JACKET_BUTTON_ICONS[key];
+  }
+
+  const tuxedoStyleOptions: IconChoiceOption<TuxedoStyle>[] = ALL_STYLES.map((s) => ({
+    value: s,
+    label: STYLE_LABELS[s],
+    iconSrc: tuxedoStyleIcon(s),
+  }));
+
+  // Width mapping: narrow/medium/wide → slim/standard/wide on jacket icons.
+  const widthIconMap: Record<LapelWidth, string | undefined> = {
+    narrow: JACKET_LAPEL_WIDTH_ICONS.slim,
+    medium: JACKET_LAPEL_WIDTH_ICONS.standard,
+    wide:   JACKET_LAPEL_WIDTH_ICONS.wide,
+  };
+
+  const lapelStyleOptions: IconChoiceOption<LapelStyle>[] = ALL_LAPEL_STYLES.map((ls) => ({
+    value: ls,
+    label: LAPEL_STYLE_LABELS[ls],
+    iconSrc: JACKET_LAPEL_STYLE_ICONS[ls],
+  }));
+  const lapelWidthOptions: IconChoiceOption<LapelWidth>[] = ALL_LAPEL_WIDTHS.map((lw) => ({
+    value: lw,
+    label: LAPEL_WIDTH_LABELS[lw],
+    iconSrc: widthIconMap[lw],
+  }));
+  const pocketOptions: IconChoiceOption<PocketStyle>[] = ALL_POCKET_STYLES.map((ps) => ({
+    value: ps,
+    label: POCKET_STYLE_LABELS[ps],
+    iconSrc: JACKET_POCKET_ICONS[ps as keyof typeof JACKET_POCKET_ICONS],
+  }));
+
   const styleBar = (
-    <div className="tc-styleBar">
-      <span className="tc-styleBarLabel">Smokin Stili</span>
-      <div className="tc-styleButtons">
-        {ALL_STYLES.map((s) => (
-          <button
-            key={s}
-            type="button"
-            className={s === value.style ? 'tc-styleButton active' : 'tc-styleButton'}
-            onClick={() => onChange({ ...value, style: s })}
-            disabled={readOnly}
-          >
-            {STYLE_LABELS[s]}
-          </button>
-        ))}
-      </div>
-    </div>
+    <IconChoiceGroup<TuxedoStyle>
+      label="Smokin Stili"
+      value={value.style}
+      options={tuxedoStyleOptions}
+      onChange={(next) => onChange({ ...value, style: next })}
+      disabled={readOnly}
+    />
   );
 
   const optionBar = (
-    <div className="tc-optionBar">
-      <div className="tc-optionGroup">
-        <span className="tc-optionGroupLabel">Yaka Stili</span>
-        <div className="tc-optionButtons">
-          {ALL_LAPEL_STYLES.map((ls) => (
-            <button
-              key={ls}
-              type="button"
-              className={ls === value.lapelStyle ? 'tc-optionButton active' : 'tc-optionButton'}
-              onClick={() => onChange({ ...value, lapelStyle: ls })}
-              disabled={readOnly}
-            >
-              {LAPEL_STYLE_LABELS[ls]}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="tc-optionGroup">
-        <span className="tc-optionGroupLabel">Yaka Genişliği</span>
-        <div className="tc-optionButtons">
-          {ALL_LAPEL_WIDTHS.map((lw) => (
-            <button
-              key={lw}
-              type="button"
-              className={lw === value.lapelWidth ? 'tc-optionButton active' : 'tc-optionButton'}
-              onClick={() => onChange({ ...value, lapelWidth: lw })}
-              disabled={readOnly}
-            >
-              {LAPEL_WIDTH_LABELS[lw]}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="tc-optionGroup">
-        <span className="tc-optionGroupLabel">Cep Stili</span>
-        <div className="tc-optionButtons">
-          {ALL_POCKET_STYLES.map((ps) => (
-            <button
-              key={ps}
-              type="button"
-              className={ps === value.pocketStyle ? 'tc-optionButton active' : 'tc-optionButton'}
-              onClick={() => onChange({ ...value, pocketStyle: ps })}
-              disabled={readOnly}
-            >
-              {POCKET_STYLE_LABELS[ps]}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="icon-choice-stack">
+      <IconChoiceGroup<LapelStyle>
+        label="Yaka Stili"
+        value={value.lapelStyle}
+        options={lapelStyleOptions}
+        onChange={(next) => onChange({ ...value, lapelStyle: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<LapelWidth>
+        label="Yaka Genişliği"
+        value={value.lapelWidth}
+        options={lapelWidthOptions}
+        onChange={(next) => onChange({ ...value, lapelWidth: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<PocketStyle>
+        label="Cep Stili"
+        value={value.pocketStyle}
+        options={pocketOptions}
+        onChange={(next) => onChange({ ...value, pocketStyle: next })}
+        disabled={readOnly}
+      />
     </div>
   );
 
@@ -433,23 +504,53 @@ export default function TuxedoConfigurator({
 
   const viewerStack = (
     <div className="tc-viewer">
-      {layers.map((layer) => (
-        <img
-          key={layer.key}
-          src={layer.src}
-          alt=""
-          className="tc-layer"
-          style={{
-            zIndex: layer.zIndex,
-            transform: layer.isPants
-              ? TUXEDO_LAYER_TRANSFORM.pant
-              : TUXEDO_LAYER_TRANSFORM.jacket,
-            transformOrigin: '50% 50%',
-          }}
-          draggable={false}
-          onError={() => console.error('Tuxedo katmanı yüklenemedi:', layer.src)}
-        />
-      ))}
+      {layers.flatMap((layer) => {
+        const baseStyle: React.CSSProperties = {
+          zIndex: layer.zIndex,
+          transform: layer.isPants
+            ? TUXEDO_LAYER_TRANSFORM.pant
+            : TUXEDO_LAYER_TRANSFORM.jacket,
+          transformOrigin: '50% 50%',
+        };
+        const elements = [
+          <img
+            key={`${layer.key}::template`}
+            src={layer.src}
+            alt=""
+            className="tc-layer"
+            style={baseStyle}
+            draggable={false}
+            onError={() => console.error('Tuxedo katmanı yüklenemedi:', layer.src)}
+          />,
+        ];
+        if (activeFabricId && layer.fabricDependent) {
+          // Per-fabric overlay produced by fabric_generator.py against the
+          // tuxedo manifest. Renders on top of the bare template at the
+          // same zIndex; onError hides it so a missing variant falls back
+          // to the template silently.
+          const fabricUrl = generatedLayerUrl(
+            'tuxedo',
+            activeFabricId,
+            layer.file,
+            FABRIC_ASSET_VERSION,
+          );
+          elements.push(
+            <img
+              key={`${layer.key}::${activeFabricId}`}
+              src={fabricUrl}
+              alt=""
+              className="tc-layer"
+              style={baseStyle}
+              draggable={false}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
+              }}
+            />,
+          );
+        }
+        return elements;
+      })}
+      <PremiumViewerLoader active={viewerLoading} />
     </div>
   );
 

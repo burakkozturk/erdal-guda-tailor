@@ -137,6 +137,36 @@ public class Order {
     @Column(nullable = true)
     private String pantFabricLabel;
 
+    // -------------------------------------------------------------------------
+    // Data-only configurator fields. These DO NOT drive the rendered PNG layer
+    // composition in the frontend configurator — they are pure order metadata
+    // that the customer chose during checkout (Fit, vent, paça, dökum, etc.).
+    // -------------------------------------------------------------------------
+
+    /** Jacket/Suit silhouette fit: slim / regular. */
+    @Column(nullable = true, length = 20)
+    private String jacketFit;
+
+    /** Jacket/Suit back vent: single / double / none. */
+    @Column(nullable = true, length = 20)
+    private String jacketVent;
+
+    /** Shirt silhouette fit: slim / normal. */
+    @Column(nullable = true, length = 20)
+    private String shirtFit;
+
+    /** Pant silhouette fit: slim / normal. */
+    @Column(nullable = true, length = 20)
+    private String pantFit;
+
+    /** Pant leg-end (paça): straight / cuffed. */
+    @Column(nullable = true, length = 20)
+    private String pantLegStyle;
+
+    /** Pant drape (dökum): none / light / full. */
+    @Column(nullable = true, length = 20)
+    private String pantDrape;
+
     @Column(nullable = false)
     private LocalDateTime createdAt;
 

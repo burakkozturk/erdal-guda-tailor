@@ -14,7 +14,6 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,11 +45,6 @@ public class Customer {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Gender gender = Gender.MALE;
-
-    private LocalDate birthDate;
-
-    @Column(length = 120)
-    private String occupation;
 
     private BigDecimal heightCm;
 

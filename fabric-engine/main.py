@@ -24,6 +24,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 
 import fabric_generator
+from s3_assets import delete_fabric_assets, public_url
 
 # ---------------------------------------------------------------------------
 # Paths — PROJECT_ROOT is two levels up from backend/main.py
@@ -216,7 +217,7 @@ async def generate_fabric(
                 "key": fabric_key,
                 "fabricId": fabric_id,
                 "label": name.strip(),
-                "swatchSrc": f"/assets/shirts/generated-swatches/{fabric_id}.png",
+                "swatchSrc": public_url(f"shirts/generated-swatches/{fabric_id}.png"),
             },
             "generatedLayers": generated_count,
         }
@@ -240,7 +241,7 @@ async def generate_fabric(
                 "key": fabric_key,
                 "fabricId": fabric_id,
                 "label": name.strip(),
-                "swatchSrc": f"/assets/vest/generated-swatches/{fabric_id}.png",
+                "swatchSrc": public_url(f"vest/generated-swatches/{fabric_id}.png"),
             },
             "generatedLayers": generated_count,
         }
@@ -264,7 +265,7 @@ async def generate_fabric(
                 "key": fabric_key,
                 "fabricId": fabric_id,
                 "label": name.strip(),
-                "swatchSrc": f"/assets/pant/generated-swatches/{fabric_id}.png",
+                "swatchSrc": public_url(f"pant/generated-swatches/{fabric_id}.png"),
             },
             "generatedLayers": generated_count,
         }
@@ -343,7 +344,7 @@ async def generate_fabric(
         "fabricId": fabric_id,
         "label": name.strip(),
         "subtitle": "Custom uploaded fabric",
-        "swatchSrc": f"/assets/{canonical}/generated-swatches/{fabric_id}.png",
+        "swatchSrc": public_url(f"{canonical}/generated-swatches/{fabric_id}.png"),
         "color": None,
         "garmentType": canonical,
     }
@@ -485,4 +486,5 @@ async def delete_fabric(fabric_id: str):
     pant_gen = PANT_ASSETS_ROOT / "generated" / fabric_id
     if pant_gen.exists():
         shutil.rmtree(pant_gen)
+    delete_fabric_assets(["blazer", "suit", "tuxedo", "shirts", "vest", "pant"], fabric_id)
     return {"deleted": fabric_id}

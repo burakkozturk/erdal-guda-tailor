@@ -88,7 +88,18 @@ public class OrderService {
 
     @Transactional
     public void deleteOrder(Long id) {
-        orderRepository.delete(findOrder(id));
+        Order order = findOrder(id);
+        List<ProductionJob> linkedJobs = productionJobRepository.findAllByRelatedOrderId(id);
+
+        for (ProductionJob job : linkedJobs) {
+            historyRepository.deleteByProductionJobId(job.getId());
+        }
+        if (!linkedJobs.isEmpty()) {
+            productionJobRepository.deleteAll(linkedJobs);
+            productionJobRepository.flush();
+        }
+
+        orderRepository.delete(order);
     }
 
     private Order findOrder(Long id) {
@@ -135,6 +146,16 @@ public class OrderService {
         if (request.getPantPleatStyle()     != null) order.setPantPleatStyle(request.getPantPleatStyle());
         if (request.getPantFabricKey()      != null) order.setPantFabricKey(request.getPantFabricKey());
         if (request.getPantFabricLabel()    != null) order.setPantFabricLabel(request.getPantFabricLabel());
+
+        // Data-only configurator fields — null-tolerant so older orders that
+        // don't supply them keep their current value on update.
+        if (request.getJacketFit()    != null) order.setJacketFit(request.getJacketFit());
+        if (request.getJacketVent()   != null) order.setJacketVent(request.getJacketVent());
+        if (request.getShirtFit()     != null) order.setShirtFit(request.getShirtFit());
+        if (request.getPantFit()      != null) order.setPantFit(request.getPantFit());
+        if (request.getPantLegStyle() != null) order.setPantLegStyle(request.getPantLegStyle());
+        if (request.getPantDrape()    != null) order.setPantDrape(request.getPantDrape());
+
         order.recalculateRemainingAmount();
     }
 
@@ -261,6 +282,12 @@ public class OrderService {
             .pantPleatStyle(order.getPantPleatStyle())
             .pantFabricKey(order.getPantFabricKey())
             .pantFabricLabel(order.getPantFabricLabel())
+            .jacketFit(order.getJacketFit())
+            .jacketVent(order.getJacketVent())
+            .shirtFit(order.getShirtFit())
+            .pantFit(order.getPantFit())
+            .pantLegStyle(order.getPantLegStyle())
+            .pantDrape(order.getPantDrape())
             .build();
     }
 }

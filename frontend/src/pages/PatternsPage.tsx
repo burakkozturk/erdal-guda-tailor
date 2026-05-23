@@ -1,10 +1,11 @@
-import { PagePlaceholder } from './PagePlaceholder';
+import { ComingSoon } from '../components/ComingSoon';
 
 export function PatternsPage() {
   return (
-    <PagePlaceholder
-      title="Kalıplar"
-      description="Tekrarlı dikim işleri için kalıp ve şablon kayıtları bu modülde tutulacaktır."
+    <ComingSoon
+      eyebrow="Kalıplar"
+      title="Dijital Kalıp Arşivi"
+      description="Tekrarlı dikim işleri için kalıp şablonlarının saklanacağı, sürüm bazlı yönetilebilecek dijital arşiv modülü hazırlanıyor. Çok yakında devrede olacak."
     />
   );
 }

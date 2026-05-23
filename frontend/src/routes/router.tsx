@@ -18,6 +18,8 @@ import { SettingsPage } from '../pages/SettingsPage';
 import { WorkflowPage } from '../pages/WorkflowPage';
 import { AppointmentPage } from '../pages/public/AppointmentPage';
 import { AtelierPage } from '../pages/public/AtelierPage';
+import { BlogDetailPage } from '../pages/public/BlogDetailPage';
+import { BlogPage } from '../pages/public/BlogPage';
 import { GalleryPage } from '../pages/public/GalleryPage';
 import { HomePage } from '../pages/public/HomePage';
 import { ServicesPage } from '../pages/public/ServicesPage';
@@ -33,6 +35,8 @@ export const router = createBrowserRouter([
       { path: 'atelier', element: <AtelierPage /> },
       { path: 'gallery', element: <GalleryPage /> },
       { path: 'appointment', element: <AppointmentPage /> },
+      { path: 'blog', element: <BlogPage /> },
+      { path: 'blog/:slug', element: <BlogDetailPage /> },
     ],
   },
   { path: '/admin/login', element: <LoginPage /> },

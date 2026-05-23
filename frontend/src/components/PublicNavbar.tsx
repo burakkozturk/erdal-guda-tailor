@@ -6,6 +6,7 @@ const allLinks = [
   { label: 'Hizmetler', path: '/services', end: false },
   { label: 'Atölye', path: '/atelier', end: false },
   { label: 'Galeri', path: '/gallery', end: false },
+  { label: 'Blog', path: '/blog', end: false },
   { label: 'Randevu', path: '/appointment', end: false },
 ];
 

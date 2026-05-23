@@ -15,8 +15,6 @@ const emptyForm: CustomerRequest = {
   lastName: '',
   phone: '',
   email: '',
-  birthDate: '',
-  occupation: '',
   heightCm: '',
   weightKg: '',
   address: '',
@@ -33,8 +31,6 @@ function toFormData(customer?: Customer | null): CustomerRequest {
     lastName: customer.lastName ?? '',
     phone: customer.phone ?? '',
     email: customer.email ?? '',
-    birthDate: customer.birthDate ?? '',
-    occupation: customer.occupation ?? '',
     heightCm: customer.heightCm?.toString() ?? '',
     weightKg: customer.weightKg?.toString() ?? '',
     address: customer.address ?? '',
@@ -51,8 +47,6 @@ function cleanPayload(data: CustomerRequest): CustomerRequest {
     lastName: data.lastName.trim(),
     phone: data.phone.trim(),
     email: data.email?.trim() || undefined,
-    birthDate: data.birthDate || undefined,
-    occupation: data.occupation?.trim() || undefined,
     heightCm: heightCm ? Number(heightCm) : undefined,
     weightKg: weightKg ? Number(weightKg) : undefined,
     address: data.address?.trim() || undefined,
@@ -165,25 +159,6 @@ export function CustomerForm({ customer, isSubmitting = false, onCancel, onSubmi
             type="email"
             value={formData.email}
             onChange={(event) => updateField('email', event.target.value)}
-            disabled={isSubmitting}
-          />
-        </label>
-
-        <label className="field">
-          <span>Doğum Tarihi</span>
-          <input
-            type="date"
-            value={formData.birthDate}
-            onChange={(event) => updateField('birthDate', event.target.value)}
-            disabled={isSubmitting}
-          />
-        </label>
-
-        <label className="field">
-          <span>Meslek</span>
-          <input
-            value={formData.occupation}
-            onChange={(event) => updateField('occupation', event.target.value)}
             disabled={isSubmitting}
           />
         </label>

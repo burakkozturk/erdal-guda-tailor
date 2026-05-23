@@ -349,5 +349,50 @@
     "swatchSrc": "/assets/blazer/generated-swatches/custom_d_emeson.png",
     "color": null,
     "garmentType": "blazer"
+  },
+  {
+    "key": "custom-mavi-izgili-003",
+    "fabricId": "custom_mavi_izgili_003",
+    "label": "Mavi çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_mavi_izgili_003.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-gri-002",
+    "fabricId": "custom_gri_002",
+    "label": "Gri",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_gri_002.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-mavi-izgili-004",
+    "fabricId": "custom_mavi_izgili_004",
+    "label": "Mavi Çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "/assets/blazer/generated-swatches/custom_mavi_izgili_004.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-kahverengi-velvet-002",
+    "fabricId": "custom_kahverengi_velvet_002",
+    "label": "Kahverengi Velvet",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "https://erdalguda-assets.s3.eu-north-1.amazonaws.com/blazer/generated-swatches/custom_kahverengi_velvet_002.png",
+    "color": null,
+    "garmentType": "blazer"
+  },
+  {
+    "key": "custom-mavi-izgili-005",
+    "fabricId": "custom_mavi_izgili_005",
+    "label": "Mavi Çizgili",
+    "subtitle": "Custom uploaded fabric",
+    "swatchSrc": "https://erdalguda-assets.s3.eu-north-1.amazonaws.com/blazer/generated-swatches/custom_mavi_izgili_005.png",
+    "color": null,
+    "garmentType": "blazer"
   }
 ]

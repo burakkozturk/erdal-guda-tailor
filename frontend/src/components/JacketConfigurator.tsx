@@ -1,9 +1,33 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { getFabrics } from '../api/fabricApi';
 import type { FabricResponse } from '../api/fabricApi';
-import type { JacketConfig } from '../types/jacket';
+import type { JacketConfig, JacketFit, JacketVent } from '../types/jacket';
 import { ConfiguratorAccordion } from './ConfiguratorAccordion';
+import { IconChoiceGroup, type IconChoiceOption } from './IconChoiceCard';
+import {
+  JACKET_BREAST_ICONS,
+  JACKET_BUTTON_ICONS,
+  JACKET_FIT_ICONS,
+  JACKET_LAPEL_STYLE_ICONS,
+  JACKET_LAPEL_WIDTH_ICONS,
+  JACKET_POCKET_ICONS,
+  JACKET_VENT_ICONS,
+} from '../data/configuratorIcons';
+import {
+  BREAST_STYLE_LABELS,
+  JACKET_FIT_LABELS,
+  JACKET_LAPEL_WIDTH_LABELS,
+  JACKET_VENT_LABELS,
+  LAPEL_STYLE_LABELS,
+  POCKET_STYLE_LABELS,
+} from '../data/configuratorLabels';
+import { generatedLayerUrl } from '../data/assetUrls';
+import {
+  useBackgroundImagePreload,
+  useViewerImageLoading,
+} from '../hooks/useConfiguratorImageLoading';
 import './JacketConfigurator.css';
+import PremiumViewerLoader from './PremiumViewerLoader';
 
 // ---------------------------------------------------------------------------
 // Manifest schema  (new flat-directory + master-JSON architecture)
@@ -89,9 +113,9 @@ const FABRIC_ASSET_VERSION = 4;
 // ---------------------------------------------------------------------------
 
 const BREAST_STYLES: Array<{ value: BreastStyle; label: string }> = [
-  { value: 'single', label: 'Tek sıra' },
-  { value: 'double', label: 'Çift sıra' },
-  { value: 'mao',    label: 'Mao yaka' },
+  { value: 'single', label: BREAST_STYLE_LABELS.single },
+  { value: 'double', label: BREAST_STYLE_LABELS.double },
+  { value: 'mao',    label: BREAST_STYLE_LABELS.mao },
 ];
 
 const BUTTON_COUNTS_BY_BREAST: Record<BreastStyle, number[]> = {
@@ -101,21 +125,21 @@ const BUTTON_COUNTS_BY_BREAST: Record<BreastStyle, number[]> = {
 };
 
 const LAPEL_WIDTHS: Array<{ value: LapelWidth; label: string }> = [
-  { value: 'slim',     label: 'İnce'    },
-  { value: 'standard', label: 'Standart' },
-  { value: 'wide',     label: 'Geniş'   },
+  { value: 'slim',     label: JACKET_LAPEL_WIDTH_LABELS.slim },
+  { value: 'standard', label: JACKET_LAPEL_WIDTH_LABELS.standard },
+  { value: 'wide',     label: JACKET_LAPEL_WIDTH_LABELS.wide },
 ];
 
 const LAPEL_STYLES: Array<{ value: LapelStyle; label: string }> = [
-  { value: 'notch', label: 'Notch'  },
-  { value: 'peak',  label: 'Peak'   },
-  { value: 'shawl', label: 'Shawl'  },
+  { value: 'notch', label: LAPEL_STYLE_LABELS.notch },
+  { value: 'peak',  label: LAPEL_STYLE_LABELS.peak },
+  { value: 'shawl', label: LAPEL_STYLE_LABELS.shawl },
 ];
 
 const POCKET_STYLES: Array<{ value: PocketStyle; label: string }> = [
-  { value: 'with_flap',     label: 'Kapaklı'    },
-  { value: 'double_welted', label: 'Çift biye'  },
-  { value: 'patched',       label: 'Yamalı'     },
+  { value: 'with_flap',     label: POCKET_STYLE_LABELS.with_flap },
+  { value: 'double_welted', label: POCKET_STYLE_LABELS.double_welted },
+  { value: 'patched',       label: POCKET_STYLE_LABELS.patched },
 ];
 
 // ---------------------------------------------------------------------------
@@ -583,7 +607,7 @@ export default function JacketConfigurator({
 
   // Fetch fabrics once on mount
   useEffect(() => {
-    getFabrics()
+    getFabrics('JACKET')
       .then((data) => {
         setFabrics(data);
         if (data.length > 0 && !initialValueRef.current.fabricKey) {
@@ -618,6 +642,39 @@ export default function JacketConfigurator({
     [fabrics, effectiveFabricKey],
   );
 
+  const viewerImageUrls = useMemo(() => (
+    composed.layers.flatMap((layer) => {
+      if (activeFabricId && layer.fabricDependent) {
+        return [
+          layer.src,
+          generatedLayerUrl('blazer', activeFabricId, layer.file, FABRIC_ASSET_VERSION),
+        ];
+      }
+      return [layer.src];
+    })
+  ), [activeFabricId, composed.layers]);
+  const viewerLoading = useViewerImageLoading(viewerImageUrls);
+
+  const backgroundPreloadUrls = useMemo(() => {
+    const fabricIds = fabrics
+      .map((fabric) => fabric.fabricId)
+      .filter((fabricId): fabricId is string => Boolean(fabricId && fabricId !== activeFabricId))
+      .slice(0, 6);
+    const layerFiles = composed.layers
+      .filter((layer) => layer.fabricDependent)
+      .sort((a, b) => {
+        const aBase = a.category === 'base' ? 0 : 1;
+        const bBase = b.category === 'base' ? 0 : 1;
+        return aBase - bBase || a.zIndex - b.zIndex;
+      })
+      .map((layer) => layer.file);
+
+    return fabricIds.flatMap((fabricId) => (
+      layerFiles.map((file) => generatedLayerUrl('blazer', fabricId, file, FABRIC_ASSET_VERSION))
+    ));
+  }, [activeFabricId, composed.layers, fabrics]);
+  useBackgroundImagePreload(backgroundPreloadUrls);
+
   // ---------------------------------------------------------------------------
   // Handlers — every selection mutation routes through applySelection so the
   // persisted JacketConfig (styleKey + legacy fields) stays in sync.
@@ -647,7 +704,7 @@ export default function JacketConfigurator({
 
   async function handleFabricGenerated(newFabricKey: string) {
     try {
-      const newFabrics = await getFabrics();
+      const newFabrics = await getFabrics('JACKET');
       setFabrics(newFabrics);
       const found = newFabrics.find((f) => f.key === newFabricKey);
       onChange({
@@ -666,23 +723,26 @@ export default function JacketConfigurator({
 
   const isMao = selection.breastStyle === 'mao';
 
+  // -----------------------------------------------------------------------
+  // Icon-driven inputs. UI restyle only — visual layer composition logic
+  // (composeLayers, missing-overlay matching) reads the same selection
+  // state, so the rendered PNG stack is unchanged.
+  // -----------------------------------------------------------------------
+
+  const breastStyleOptions: IconChoiceOption<BreastStyle>[] = BREAST_STYLES.map((bs) => ({
+    value: bs.value,
+    label: bs.label,
+    iconSrc: JACKET_BREAST_ICONS[bs.value],
+  }));
+
   const styleBar = (
-    <div className="jc-styleBar">
-      <span className="jc-styleBarLabel">Yaka Kesimi</span>
-      <div className="jc-styleButtons">
-        {BREAST_STYLES.map((bs) => (
-          <button
-            key={bs.value}
-            type="button"
-            className={bs.value === selection.breastStyle ? 'jc-styleButton active' : 'jc-styleButton'}
-            onClick={() => setBreastStyle(bs.value)}
-            disabled={readOnly}
-          >
-            {bs.label}
-          </button>
-        ))}
-      </div>
-    </div>
+    <IconChoiceGroup<BreastStyle>
+      label="Yaka Kesimi"
+      value={selection.breastStyle}
+      options={breastStyleOptions}
+      onChange={setBreastStyle}
+      disabled={readOnly}
+    />
   );
 
   const fabricBar = fabrics.length > 0 ? (
@@ -704,55 +764,116 @@ export default function JacketConfigurator({
     </div>
   ) : null;
 
-  const buttonCountOptions = BUTTON_COUNTS_BY_BREAST[selection.breastStyle].map((n) => ({
-    value: n,
-    label: `${n} düğme`,
+  const buttonCountOptions: IconChoiceOption<number>[] = BUTTON_COUNTS_BY_BREAST[selection.breastStyle].map((n) => {
+    const iconKey = `${selection.breastStyle}-${n}` as keyof typeof JACKET_BUTTON_ICONS;
+    return {
+      value: n,
+      label: `${n} düğme`,
+      iconSrc: JACKET_BUTTON_ICONS[iconKey],
+    };
+  });
+
+  const lapelWidthOptions: IconChoiceOption<LapelWidth>[] = LAPEL_WIDTHS.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+    iconSrc: JACKET_LAPEL_WIDTH_ICONS[opt.value],
   }));
 
+  const lapelStyleOptions: IconChoiceOption<LapelStyle>[] = LAPEL_STYLES.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+    iconSrc: JACKET_LAPEL_STYLE_ICONS[opt.value],
+  }));
+
+  const pocketOptions: IconChoiceOption<PocketStyle>[] = POCKET_STYLES.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+    iconSrc: JACKET_POCKET_ICONS[opt.value],
+  }));
+
+  // ---- Data-only features (no visual effect) ---------------------------
+  const fitValue: JacketFit = (value.fit as JacketFit | undefined) ?? 'regular';
+  const ventValue: JacketVent = (value.vent as JacketVent | undefined) ?? 'single';
+
+  const fitOptions: IconChoiceOption<JacketFit>[] = [
+    { value: 'slim',    label: JACKET_FIT_LABELS.slim,    iconSrc: JACKET_FIT_ICONS.slim    },
+    { value: 'regular', label: JACKET_FIT_LABELS.regular, iconSrc: JACKET_FIT_ICONS.regular },
+  ];
+
+  const ventOptions: IconChoiceOption<JacketVent>[] = [
+    { value: 'single', label: JACKET_VENT_LABELS.single, iconSrc: JACKET_VENT_ICONS.single },
+    { value: 'double', label: JACKET_VENT_LABELS.double, iconSrc: JACKET_VENT_ICONS.double },
+    { value: 'none',   label: JACKET_VENT_LABELS.none,   iconSrc: JACKET_VENT_ICONS.none   },
+  ];
+
+  function setFit(next: JacketFit)  { onChange({ ...value, fit: next });  }
+  function setVent(next: JacketVent) { onChange({ ...value, vent: next }); }
+
   const optionBar = (
-    <div className="jc-optionBar">
+    <div className="icon-choice-stack">
       {!isMao && (
-        <OptionGroup<number>
+        <IconChoiceGroup<number>
           label="Düğme sayısı"
-          options={buttonCountOptions}
           value={selection.buttonCount}
+          options={buttonCountOptions}
           onChange={setButtonCount}
           disabled={readOnly}
         />
       )}
       {!isMao && (
-        <OptionGroup<LapelWidth>
+        <IconChoiceGroup<LapelWidth>
           label="Yaka genişliği"
-          options={LAPEL_WIDTHS}
           value={selection.lapelWidth}
+          options={lapelWidthOptions}
           onChange={setLapelWidth}
           disabled={readOnly}
         />
       )}
       {!isMao && (
-        <OptionGroup<LapelStyle>
+        <IconChoiceGroup<LapelStyle>
           label="Yaka tipi"
-          options={LAPEL_STYLES}
           value={selection.lapelStyle}
+          options={lapelStyleOptions}
           onChange={setLapelStyle}
           disabled={readOnly}
         />
       )}
-      <OptionGroup<PocketStyle>
+      <IconChoiceGroup<PocketStyle>
         label="Cep stili"
-        options={POCKET_STYLES}
         value={selection.pocketStyle}
+        options={pocketOptions}
         onChange={setPocketStyle}
         disabled={readOnly}
       />
       {selection.pocketStyle !== 'patched' && (
-        <ToggleRow
-          label="Üçlü cep (×3)"
-          checked={selection.pocketThird}
-          onChange={setPocketThird}
-          disabled={readOnly}
-        />
+        <div className="jc-optionGroup">
+          <span className="jc-optionGroupLabel">Üçlü cep (×3)</span>
+          <div className="jc-optionButtons">
+            <button
+              type="button"
+              className={selection.pocketThird ? 'jc-optionButton active' : 'jc-optionButton'}
+              onClick={() => setPocketThird(!selection.pocketThird)}
+              disabled={readOnly}
+            >
+              {selection.pocketThird ? 'Açık' : 'Kapalı'}
+            </button>
+          </div>
+        </div>
       )}
+      <IconChoiceGroup<JacketFit>
+        label="Kesim"
+        value={fitValue}
+        options={fitOptions}
+        onChange={setFit}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<JacketVent>
+        label="Arka Yırtmaç"
+        value={ventValue}
+        options={ventOptions}
+        onChange={setVent}
+        disabled={readOnly}
+      />
     </div>
   );
 
@@ -782,7 +903,7 @@ export default function JacketConfigurator({
         //      pipeline closes the quality gap.
         const isFabric = !!activeFabricId && layer.fabricDependent;
         const fabricUrl = isFabric
-          ? `/assets/blazer/generated/${activeFabricId}/${layer.file}?v=${FABRIC_ASSET_VERSION}`
+          ? generatedLayerUrl('blazer', activeFabricId, layer.file, FABRIC_ASSET_VERSION)
           : null;
         const elements: ReactElement[] = [];
 
@@ -831,6 +952,7 @@ export default function JacketConfigurator({
         }
         return elements;
       })}
+      <PremiumViewerLoader active={viewerLoading} />
     </div>
   );
 

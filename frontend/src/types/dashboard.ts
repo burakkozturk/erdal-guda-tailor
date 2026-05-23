@@ -49,7 +49,6 @@ export type RecentCustomerResponse = {
   id: number;
   fullName: string;
   phone: string | null;
-  occupation: string | null;
   createdAt: string;
 };
 

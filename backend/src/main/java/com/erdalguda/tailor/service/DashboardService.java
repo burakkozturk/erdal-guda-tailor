@@ -207,7 +207,6 @@ public class DashboardService {
                 customer.getId(),
                 customer.getFirstName() + " " + customer.getLastName(),
                 customer.getPhone(),
-                customer.getOccupation(),
                 customer.getCreatedAt()
             ))
             .toList();

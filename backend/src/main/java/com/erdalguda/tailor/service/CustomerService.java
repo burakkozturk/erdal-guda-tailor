@@ -64,8 +64,6 @@ public class CustomerService {
         customer.setLastName(request.getLastName());
         customer.setPhone(request.getPhone());
         customer.setEmail(request.getEmail());
-        customer.setBirthDate(request.getBirthDate());
-        customer.setOccupation(request.getOccupation());
         customer.setHeightCm(request.getHeightCm());
         customer.setWeightKg(request.getWeightKg());
         customer.setAddress(request.getAddress());
@@ -80,8 +78,6 @@ public class CustomerService {
             .phone(customer.getPhone())
             .email(customer.getEmail())
             .gender(customer.getGender())
-            .birthDate(customer.getBirthDate())
-            .occupation(customer.getOccupation())
             .heightCm(customer.getHeightCm())
             .weightKg(customer.getWeightKg())
             .address(customer.getAddress())

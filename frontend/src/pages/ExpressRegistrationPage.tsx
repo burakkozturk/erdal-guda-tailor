@@ -1,23 +1,34 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createExpressRegistration } from '../api/expressRegistrationApi';
+import JacketConfigurator from '../components/JacketConfigurator';
+import ShirtConfigurator from '../components/ShirtConfigurator';
+import SuitConfigurator from '../components/SuitConfigurator';
+import PantConfigurator from '../components/PantConfigurator';
+import VestConfigurator from '../components/VestConfigurator';
+import TuxedoConfigurator from '../components/TuxedoConfigurator';
 import { measurementDefinitions } from '../data/measurementDefinitions';
 import type { CurrencyType, OrderPaymentStatus } from '../types/order';
 import { getCurrencyLabel, getPaymentStatusLabel } from '../types/order';
+import type { JacketConfig } from '../types/jacket';
+import type { ShirtConfig } from '../types/shirt';
+import type { TuxedoConfig } from '../types/tuxedo';
+import type { PantConfig } from '../types/pant';
+import { DEFAULT_PANT_CONFIG } from '../types/pant';
+import type { VestConfig } from '../types/vest';
+import { DEFAULT_VEST_CONFIG, vestLapelKey } from '../types/vest';
 import type { MeasurementDefinition } from '../types/measurement';
 import type { ProductType } from '../types/production';
 import { getProductTypeLabel } from '../types/production';
 import type { ExpressRegistrationResponse } from '../types/expressRegistration';
 
-type Step = 1 | 2 | 3 | 4;
+type Step = 1 | 2;
 
 type CustomerForm = {
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
-  birthDate: string;
-  occupation: string;
   heightCm: string;
   weightKg: string;
   address: string;
@@ -35,13 +46,11 @@ type OrderForm = {
 };
 
 const steps: Array<{ number: Step; label: string }> = [
-  { number: 1, label: 'Müşteri Bilgileri' },
-  { number: 2, label: 'Ölçü Alma' },
-  { number: 3, label: 'Sipariş Detayları' },
-  { number: 4, label: 'Final' },
+  { number: 1, label: 'Müşteri ve Ölçüler' },
+  { number: 2, label: 'Konfigürasyon' },
 ];
 
-const productTypes: ProductType[] = ['SHIRT', 'JACKET', 'TROUSERS', 'VEST', 'SUIT'];
+const productTypes: ProductType[] = ['SHIRT', 'JACKET', 'TROUSERS', 'VEST', 'SUIT', 'SMOKIN'];
 const currencies: CurrencyType[] = ['TRY', 'USD', 'EUR'];
 const paymentStatuses: OrderPaymentStatus[] = ['UNPAID', 'PAID'];
 
@@ -50,8 +59,6 @@ const emptyCustomer: CustomerForm = {
   lastName: '',
   phone: '',
   email: '',
-  birthDate: '',
-  occupation: '',
   heightCm: '',
   weightKg: '',
   address: '',
@@ -68,11 +75,39 @@ const emptyOrder: OrderForm = {
   notes: '',
 };
 
+const defaultJacketConfig: JacketConfig = {
+  styleKey: 'sb-2b-blazer',
+  lapelStyle: 'notch',
+  lapelWidth: 'standard',
+  pocketStyle: 'with_flap',
+  fit: 'regular',
+  vent: 'single',
+  fabricKey: 'karels-navy',
+  fabricLabel: 'Karels',
+};
+
+const defaultShirtConfig: ShirtConfig = {
+  collarStyle: 'new-kent',
+  collarButtons: '1',
+  cuffStyle: 'single-cuff-1-button',
+  fit: 'normal',
+  fabricKey: '',
+  fabricLabel: '',
+};
+
+const defaultTuxedoConfig: TuxedoConfig = {
+  style: 'single_breasted_1',
+  lapelStyle: 'notch',
+  lapelWidth: 'narrow',
+  pocketStyle: 'double_welt',
+  fabricKey: '2192',
+  fabricLabel: 'Karels',
+};
+
 function sections(definitions: MeasurementDefinition[]) {
   return [
-    { title: 'Üst Beden', from: 1, to: 27, definitions: definitions.filter((item) => item.order <= 27) },
-    { title: 'Sol Bacak', from: 28, to: 33, definitions: definitions.filter((item) => item.order >= 28 && item.order <= 33) },
-    { title: 'Sağ Bacak', from: 34, to: 39, definitions: definitions.filter((item) => item.order >= 34) },
+    { title: 'Üst Beden', from: 1, to: 19, definitions: definitions.filter((item) => item.order <= 19) },
+    { title: 'Sağ Bacak', from: 20, to: 25, definitions: definitions.filter((item) => item.order >= 20) },
   ];
 }
 
@@ -114,6 +149,11 @@ export function ExpressRegistrationPage() {
   const [step, setStep] = useState<Step>(1);
   const [customer, setCustomer] = useState<CustomerForm>(emptyCustomer);
   const [order, setOrder] = useState<OrderForm>(emptyOrder);
+  const [jacketConfig, setJacketConfig] = useState<JacketConfig>(defaultJacketConfig);
+  const [shirtConfig, setShirtConfig] = useState<ShirtConfig>(defaultShirtConfig);
+  const [tuxedoConfig, setTuxedoConfig] = useState<TuxedoConfig>(defaultTuxedoConfig);
+  const [vestConfig, setVestConfig] = useState<VestConfig>(DEFAULT_VEST_CONFIG);
+  const [pantConfig, setPantConfig] = useState<PantConfig>(DEFAULT_PANT_CONFIG);
   const [measuredAt, setMeasuredAt] = useState(new Date().toISOString().slice(0, 10));
   const [measurementNotes, setMeasurementNotes] = useState('');
   const [measurementSearch, setMeasurementSearch] = useState('');
@@ -144,6 +184,11 @@ export function ExpressRegistrationPage() {
 
   function updateOrder<K extends keyof OrderForm>(field: K, value: OrderForm[K]) {
     setOrder((current) => ({ ...current, [field]: value }));
+    setError(null);
+  }
+
+  function updateProductType(nextType: ProductType) {
+    setOrder((current) => ({ ...current, productType: nextType }));
     setError(null);
   }
 
@@ -193,23 +238,11 @@ export function ExpressRegistrationPage() {
         setError(validationError);
         return;
       }
-      setStep(2);
-      return;
-    }
-    if (step === 2) {
       if (enteredCount === 0 && !window.confirm('Henüz hiçbir ölçü girmediniz. Yine de devam etmek istiyor musunuz?')) {
         return;
       }
-      setStep(3);
+      setStep(2);
       return;
-    }
-    if (step === 3) {
-      const validationError = validateOrder();
-      if (validationError) {
-        setError(validationError);
-        return;
-      }
-      setStep(4);
     }
   }
 
@@ -230,6 +263,75 @@ export function ExpressRegistrationPage() {
       }));
   }
 
+  function buildOrderPayload() {
+    const payload = {
+      productType: order.productType,
+      orderDate: optionalText(order.orderDate),
+      expectedDeliveryDate: optionalText(order.expectedDeliveryDate),
+      totalAmount: optionalNumber(order.totalAmount),
+      currency: order.currency,
+      paymentStatus: order.paymentStatus,
+      notes: optionalText(order.notes),
+    };
+
+    if (order.productType === 'JACKET' || order.productType === 'SUIT') {
+      Object.assign(payload, {
+        jacketStyleKey: jacketConfig.styleKey,
+        jacketLapelStyle: jacketConfig.lapelStyle,
+        jacketLapelWidth: jacketConfig.lapelWidth,
+        jacketPocketStyle: jacketConfig.pocketStyle,
+        jacketFabricKey: jacketConfig.fabricKey,
+        jacketFabricLabel: jacketConfig.fabricLabel,
+        jacketFit: jacketConfig.fit,
+        jacketVent: jacketConfig.vent,
+      });
+    }
+
+    if (order.productType === 'SHIRT') {
+      Object.assign(payload, {
+        shirtCollarStyle: shirtConfig.collarStyle,
+        shirtCollarButtons: shirtConfig.collarButtons,
+        shirtCuffStyle: shirtConfig.cuffStyle,
+        shirtFabricKey: shirtConfig.fabricKey,
+        shirtFabricLabel: shirtConfig.fabricLabel,
+        shirtFit: shirtConfig.fit,
+      });
+    }
+
+    if (order.productType === 'SMOKIN') {
+      Object.assign(payload, {
+        tuxedoStyle: tuxedoConfig.style,
+        tuxedoLapelStyle: tuxedoConfig.lapelStyle,
+        tuxedoLapelWidth: tuxedoConfig.lapelWidth,
+        tuxedoPocketStyle: tuxedoConfig.pocketStyle,
+        tuxedoFabricKey: tuxedoConfig.fabricKey,
+        tuxedoFabricLabel: tuxedoConfig.fabricLabel,
+      });
+    }
+
+    if (order.productType === 'VEST') {
+      Object.assign(payload, {
+        vestLapelStyle: vestLapelKey(vestConfig),
+        vestFabricKey: vestConfig.fabricKey,
+        vestFabricLabel: vestConfig.fabricLabel,
+      });
+    }
+
+    if (order.productType === 'TROUSERS' || order.productType === 'SUIT') {
+      Object.assign(payload, {
+        pantFasteningStyle: pantConfig.fasteningStyle,
+        pantPleatStyle: pantConfig.pleatStyle,
+        pantFabricKey: pantConfig.fabricKey,
+        pantFabricLabel: pantConfig.fabricLabel,
+        pantFit: pantConfig.fit,
+        pantLegStyle: pantConfig.legStyle,
+        pantDrape: pantConfig.drape,
+      });
+    }
+
+    return payload;
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const customerError = validateCustomer();
@@ -248,8 +350,6 @@ export function ExpressRegistrationPage() {
           lastName: customer.lastName.trim(),
           phone: customer.phone.trim(),
           email: optionalText(customer.email),
-          birthDate: optionalText(customer.birthDate),
-          occupation: optionalText(customer.occupation),
           heightCm: optionalNumber(customer.heightCm),
           weightKg: optionalNumber(customer.weightKg),
           address: optionalText(customer.address),
@@ -260,15 +360,7 @@ export function ExpressRegistrationPage() {
           notes: optionalText(measurementNotes),
           values: buildMeasurementValues(),
         },
-        order: {
-          productType: order.productType,
-          orderDate: optionalText(order.orderDate),
-          expectedDeliveryDate: optionalText(order.expectedDeliveryDate),
-          totalAmount: optionalNumber(order.totalAmount),
-          currency: order.currency,
-          paymentStatus: order.paymentStatus,
-          notes: optionalText(order.notes),
-        },
+        order: buildOrderPayload(),
       });
       setResult(response);
     } catch (requestError) {
@@ -282,6 +374,11 @@ export function ExpressRegistrationPage() {
     setStep(1);
     setCustomer(emptyCustomer);
     setOrder(emptyOrder);
+    setJacketConfig(defaultJacketConfig);
+    setShirtConfig(defaultShirtConfig);
+    setTuxedoConfig(defaultTuxedoConfig);
+    setVestConfig(DEFAULT_VEST_CONFIG);
+    setPantConfig(DEFAULT_PANT_CONFIG);
     setMeasuredAt(new Date().toISOString().slice(0, 10));
     setMeasurementNotes('');
     setMeasurementSearch('');
@@ -289,6 +386,64 @@ export function ExpressRegistrationPage() {
     setResult(null);
     setError(null);
   }
+
+  const configuratorPanel = (
+    <div className="express-configurator-shell">
+      <div className="express-configurator-controls">
+        {order.productType === 'JACKET' && (
+          <JacketConfigurator mode="controls-all" value={jacketConfig} onChange={setJacketConfig} />
+        )}
+        {order.productType === 'SUIT' && (
+          <SuitConfigurator
+            mode="controls-all"
+            value={jacketConfig}
+            onChange={setJacketConfig}
+            pantValue={pantConfig}
+            onPantChange={setPantConfig}
+          />
+        )}
+        {order.productType === 'SHIRT' && (
+          <ShirtConfigurator mode="controls-all" value={shirtConfig} onChange={setShirtConfig} />
+        )}
+        {order.productType === 'SMOKIN' && (
+          <TuxedoConfigurator mode="controls-all" value={tuxedoConfig} onChange={setTuxedoConfig} />
+        )}
+        {order.productType === 'VEST' && (
+          <VestConfigurator mode="controls-only" value={vestConfig} onChange={setVestConfig} />
+        )}
+        {order.productType === 'TROUSERS' && (
+          <PantConfigurator mode="controls-only" value={pantConfig} onChange={setPantConfig} />
+        )}
+      </div>
+
+      <div className="express-configurator-viewer">
+        {order.productType === 'JACKET' && (
+          <JacketConfigurator mode="viewer-only" value={jacketConfig} onChange={setJacketConfig} />
+        )}
+        {order.productType === 'SUIT' && (
+          <SuitConfigurator
+            mode="viewer-only"
+            value={jacketConfig}
+            onChange={setJacketConfig}
+            pantValue={pantConfig}
+            onPantChange={setPantConfig}
+          />
+        )}
+        {order.productType === 'SHIRT' && (
+          <ShirtConfigurator mode="viewer-only" value={shirtConfig} onChange={setShirtConfig} />
+        )}
+        {order.productType === 'SMOKIN' && (
+          <TuxedoConfigurator mode="viewer-only" value={tuxedoConfig} onChange={setTuxedoConfig} />
+        )}
+        {order.productType === 'VEST' && (
+          <VestConfigurator mode="viewer-only" value={vestConfig} onChange={setVestConfig} />
+        )}
+        {order.productType === 'TROUSERS' && (
+          <PantConfigurator mode="viewer-only" value={pantConfig} onChange={setPantConfig} />
+        )}
+      </div>
+    </div>
+  );
 
   if (result) {
     return (
@@ -353,8 +508,6 @@ export function ExpressRegistrationPage() {
               <label className="field"><span>Soyad <em>Zorunlu</em></span><input value={customer.lastName} onChange={(event) => updateCustomer('lastName', event.target.value)} /></label>
               <label className="field"><span>Telefon <em>Zorunlu</em></span><input value={customer.phone} onChange={(event) => updateCustomer('phone', event.target.value)} /></label>
               <label className="field"><span>E-posta</span><input type="email" value={customer.email} onChange={(event) => updateCustomer('email', event.target.value)} /></label>
-              <label className="field"><span>Doğum Tarihi</span><input type="date" value={customer.birthDate} onChange={(event) => updateCustomer('birthDate', event.target.value)} /></label>
-              <label className="field"><span>Meslek</span><input value={customer.occupation} onChange={(event) => updateCustomer('occupation', event.target.value)} /></label>
               <label className="field"><span>Boy (cm)</span><input type="number" min="0" step="0.1" value={customer.heightCm} onChange={(event) => updateCustomer('heightCm', event.target.value)} /></label>
               <label className="field"><span>Kilo (kg)</span><input type="number" min="0" step="0.1" value={customer.weightKg} onChange={(event) => updateCustomer('weightKg', event.target.value)} /></label>
               <label className="field wide"><span>Adres</span><textarea rows={3} value={customer.address} onChange={(event) => updateCustomer('address', event.target.value)} /></label>
@@ -363,11 +516,11 @@ export function ExpressRegistrationPage() {
           </div>
         )}
 
-        {step === 2 && (
+        {step === 1 && (
           <div className="express-form-block">
             <div className="section-header">
               <div>
-                <span className="eyebrow">2. Adım</span>
+                <span className="eyebrow">1. Adım</span>
                 <h2>Ölçü Alma</h2>
               </div>
               <div className="measurement-progress">
@@ -427,16 +580,16 @@ export function ExpressRegistrationPage() {
           </div>
         )}
 
-        {step === 3 && (
+        {step === 2 && (
           <div className="express-form-block">
             <div className="section-header">
               <div>
-                <span className="eyebrow">3. Adım</span>
-                <h2>Sipariş Detayları</h2>
+                <span className="eyebrow">2. Adım</span>
+                <h2>Sipariş ve Konfigürasyon</h2>
               </div>
             </div>
             <div className="form-grid express-order-form">
-              <label className="field"><span>Ürün Tipi <em>Zorunlu</em></span><select value={order.productType} onChange={(event) => updateOrder('productType', event.target.value as ProductType)}>{productTypes.map((type) => <option value={type} key={type}>{getProductTypeLabel(type)}</option>)}</select></label>
+              <label className="field"><span>Ürün Tipi <em>Zorunlu</em></span><select value={order.productType} onChange={(event) => updateProductType(event.target.value as ProductType)}>{productTypes.map((type) => <option value={type} key={type}>{getProductTypeLabel(type)}</option>)}</select></label>
               <label className="field"><span>Sipariş Tarihi</span><input type="date" value={order.orderDate} onChange={(event) => updateOrder('orderDate', event.target.value)} /></label>
               <label className="field"><span>Teslim Tarihi</span><input type="date" value={order.expectedDeliveryDate} onChange={(event) => updateOrder('expectedDeliveryDate', event.target.value)} /><div className="quick-date-actions"><button type="button" onClick={() => updateOrder('expectedDeliveryDate', addDays(10))}>10 Gün</button><button type="button" onClick={() => updateOrder('expectedDeliveryDate', addDays(15))}>15 Gün</button><button type="button" onClick={() => updateOrder('expectedDeliveryDate', addOneMonth())}>1 Ay</button></div></label>
               <label className="field"><span>Fiyat</span><input type="number" min="0" step="0.01" value={order.totalAmount} onChange={(event) => updateOrder('totalAmount', event.target.value)} /></label>
@@ -444,15 +597,16 @@ export function ExpressRegistrationPage() {
               <label className="field"><span>Ödeme Durumu <em>Zorunlu</em></span><select value={order.paymentStatus} onChange={(event) => updateOrder('paymentStatus', event.target.value as OrderPaymentStatus)}>{paymentStatuses.map((status) => <option value={status} key={status}>{getPaymentStatusLabel(status)}</option>)}</select></label>
               <label className="field wide"><span>Sipariş Notu</span><textarea rows={3} value={order.notes} onChange={(event) => updateOrder('notes', event.target.value)} /></label>
             </div>
+            {configuratorPanel}
           </div>
         )}
 
-        {step === 4 && (
+        {step === 2 && (
           <div className="express-form-block">
             <div className="section-header">
               <div>
-                <span className="eyebrow">4. Adım</span>
-                <h2>Final Özeti</h2>
+                <span className="eyebrow">Kontrol</span>
+                <h2>Kayıt Özeti</h2>
               </div>
             </div>
             <div className="express-summary-grid">
@@ -461,7 +615,6 @@ export function ExpressRegistrationPage() {
                 <h3>{customer.firstName} {customer.lastName}</h3>
                 <p>{customer.phone}</p>
                 <p>{customer.heightCm || '-'} cm / {customer.weightKg || '-'} kg</p>
-                <p>{customer.occupation || '-'}</p>
               </article>
               <article>
                 <span className="eyebrow">Ölçü</span>
@@ -484,8 +637,8 @@ export function ExpressRegistrationPage() {
 
         <div className="form-actions express-actions">
           {step > 1 && <button className="ghost-button" type="button" onClick={goBack}>Geri</button>}
-          {step < 4 && <button className="primary-button" type="button" onClick={goNext}>{step === 3 ? 'Final Özeti' : 'İleri'}</button>}
-          {step === 4 && <button className="primary-button" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Tamamlanıyor...' : 'Ekspres Kaydı Tamamla'}</button>}
+          {step < 2 && <button className="primary-button" type="button" onClick={goNext}>Konfigürasyona Geç</button>}
+          {step === 2 && <button className="primary-button" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Tamamlanıyor...' : 'Ekspres Kaydı Tamamla'}</button>}
         </div>
       </form>
 

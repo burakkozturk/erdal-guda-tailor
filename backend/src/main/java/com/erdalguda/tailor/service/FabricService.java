@@ -16,8 +16,9 @@ import org.springframework.web.client.RestTemplate;
 public class FabricService {
 
     private static final String PYTHON_BASE = "http://localhost:8000";
-    private static final String BLAZER_SWATCH_TEMPLATE = "/assets/blazer/generated-swatches/%s.png";
-    private static final String SHIRT_SWATCH_TEMPLATE  = "/assets/shirts/generated-swatches/%s.png";
+    private static final String S3_ASSET_BASE_URL = "https://erdalguda-assets.s3.eu-north-1.amazonaws.com";
+    private static final String BLAZER_SWATCH_TEMPLATE = S3_ASSET_BASE_URL + "/blazer/generated-swatches/%s.png";
+    private static final String SHIRT_SWATCH_TEMPLATE  = S3_ASSET_BASE_URL + "/shirts/generated-swatches/%s.png";
 
     private final FabricRepository fabricRepository;
     private final RestTemplate restTemplate;

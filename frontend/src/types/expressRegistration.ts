@@ -7,8 +7,6 @@ export type ExpressCustomerRequest = {
   lastName: string;
   phone: string;
   email?: string;
-  birthDate?: string;
-  occupation?: string;
   address?: string;
   notes?: string;
   heightCm?: number;
@@ -29,6 +27,37 @@ export type ExpressOrderRequest = {
   currency?: CurrencyType;
   paymentStatus?: OrderPaymentStatus;
   notes?: string;
+  jacketStyleKey?: string;
+  jacketLapelStyle?: string;
+  jacketLapelWidth?: string;
+  jacketPocketStyle?: string;
+  jacketFabricKey?: string;
+  jacketFabricLabel?: string;
+  shirtCollarStyle?: string;
+  shirtCollarButtons?: string;
+  shirtCuffStyle?: string;
+  shirtFabricKey?: string;
+  shirtFabricLabel?: string;
+  tuxedoStyle?: string;
+  tuxedoLapelStyle?: string;
+  tuxedoLapelWidth?: string;
+  tuxedoPocketStyle?: string;
+  tuxedoFabricKey?: string;
+  tuxedoFabricLabel?: string;
+  vestLapelStyle?: string;
+  vestPocketStyle?: string;
+  vestFabricKey?: string;
+  vestFabricLabel?: string;
+  pantFasteningStyle?: string;
+  pantPleatStyle?: string;
+  pantFabricKey?: string;
+  pantFabricLabel?: string;
+  jacketFit?: string;
+  jacketVent?: string;
+  shirtFit?: string;
+  pantFit?: string;
+  pantLegStyle?: string;
+  pantDrape?: string;
 };
 
 export type ExpressRegistrationRequest = {

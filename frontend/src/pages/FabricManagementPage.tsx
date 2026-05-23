@@ -268,15 +268,17 @@ interface FabricCardProps {
 function FabricCard({ fabric, onDeleted, onUpdated }: FabricCardProps) {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   async function handleDelete() {
     if (!window.confirm(`"${fabric.name}" kumaşını silmek istiyor musunuz?`)) return;
     setDeleting(true);
+    setDeleteError(null);
     try {
       await deleteFabric(fabric.fabricId);
       onDeleted();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Silme başarısız');
+      setDeleteError(err instanceof Error ? err.message : 'Silme başarısız');
       setDeleting(false);
     }
   }
@@ -351,6 +353,11 @@ function FabricCard({ fabric, onDeleted, onUpdated }: FabricCardProps) {
           </button>
         )}
       </div>
+      {deleteError && (
+        <p style={{ margin: 0, padding: '6px 12px 10px', fontSize: 11, color: 'var(--danger)' }}>
+          {deleteError}
+        </p>
+      )}
 
       {/* Inline edit form */}
       {editing && (

@@ -1,25 +1,55 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getFabrics } from '../api/fabricApi';
 import type { FabricResponse } from '../api/fabricApi';
-import type { PantConfig, PantFasteningStyle, PantPleatStyle } from '../types/pant';
+import type {
+  PantConfig,
+  PantDrape,
+  PantFasteningStyle,
+  PantFit,
+  PantLegStyle,
+  PantPleatStyle,
+} from '../types/pant';
 import { ConfiguratorAccordion } from './ConfiguratorAccordion';
+import { IconChoiceGroup, type IconChoiceOption } from './IconChoiceCard';
+import {
+  PANT_DRAPE_ICONS,
+  PANT_FASTENING_ICONS,
+  PANT_FIT_ICONS,
+  PANT_LEG_STYLE_ICONS,
+  PANT_PLEAT_ICONS,
+} from '../data/configuratorIcons';
+import {
+  PANT_DRAPE_LABELS,
+  PANT_FASTENING_LABELS,
+  PANT_FIT_LABELS,
+  PANT_LEG_STYLE_LABELS,
+  PANT_PLEAT_LABELS,
+} from '../data/configuratorLabels';
+import { generatedLayerUrl } from '../data/assetUrls';
+import {
+  useBackgroundImagePreload,
+  useViewerImageLoading,
+} from '../hooks/useConfiguratorImageLoading';
 import './JacketConfigurator.css';
+import PremiumViewerLoader from './PremiumViewerLoader';
+
+const FABRIC_ASSET_VERSION = 4;
 
 // ---------------------------------------------------------------------------
 // Display labels (Turkish)
 // ---------------------------------------------------------------------------
 
 const FASTENING_LABELS: Record<PantFasteningStyle, string> = {
-  'centered':               'Orta',
-  'no-button':              'Düğmesiz',
-  'off-centered':           'Yan Düğmeli',
-  'off-centered-buttonless':'Yan Düğmesiz',
+  centered: PANT_FASTENING_LABELS.centered,
+  'no-button': PANT_FASTENING_LABELS['no-button'],
+  'off-centered': PANT_FASTENING_LABELS['off-centered'],
+  'off-centered-buttonless': PANT_FASTENING_LABELS['off-centered-buttonless'],
 };
 
 const PLEAT_LABELS: Record<PantPleatStyle, string> = {
-  'none':           'Düz',
-  'single-pleated': 'Tek Pli',
-  'double-pleated': 'Çift Pli',
+  none: PANT_PLEAT_LABELS.none,
+  'single-pleated': PANT_PLEAT_LABELS['single-pleated'],
+  'double-pleated': PANT_PLEAT_LABELS['double-pleated'],
 };
 
 // ---------------------------------------------------------------------------
@@ -81,8 +111,11 @@ function buildLayers(
     const filename = layer.path.split('/').pop() ?? '';
     if (layer.fabric) {
       if (!fabricKey) continue;
-      // Generated: /assets/pant/generated/{fabricDir}/{filename}
-      result.push({ key: layer.path, z: layer.z, src: `/assets/pant/generated/${fabricDir}/${filename}` });
+      result.push({
+        key: layer.path,
+        z: layer.z,
+        src: generatedLayerUrl('pant', fabricDir, filename, FABRIC_ASSET_VERSION),
+      });
     } else {
       // Static: /assets/pant/{path-without-leading-"pants/"}
       const relativePath = layer.path.replace(/^pants\//, '');
@@ -158,6 +191,23 @@ export default function PantConfigurator({
   const fasteningStyles = Object.keys(FASTENING_LABELS) as PantFasteningStyle[];
   const pleatStyles = Object.keys(PLEAT_LABELS) as PantPleatStyle[];
   const effectiveFabricKey = value.fabricKey || fabrics[0]?.fabricId || '';
+  const viewerImageUrls = useMemo(() => layers.map((layer) => layer.src), [layers]);
+  const viewerLoading = useViewerImageLoading(viewerImageUrls);
+
+  const backgroundPreloadUrls = useMemo(() => {
+    if (!pantConfig) return [];
+    return fabrics
+      .map((fabric) => fabric.fabricId)
+      .filter((fabricId) => fabricId && fabricId !== effectiveFabricKey)
+      .slice(0, 6)
+      .flatMap((fabricId) => (
+        buildLayers(pantConfig, value.fasteningStyle, value.pleatStyle, fabricId)
+          .filter((layer) => layer.src.includes('/generated/'))
+          .sort((a, b) => a.z - b.z)
+          .map((layer) => layer.src)
+      ));
+  }, [effectiveFabricKey, fabrics, pantConfig, value.fasteningStyle, value.pleatStyle]);
+  useBackgroundImagePreload(backgroundPreloadUrls);
 
   // ---------------------------------------------------------------------------
   // Reusable JSX blocks
@@ -195,40 +245,75 @@ export default function PantConfigurator({
     </div>
   ) : null;
 
+  // Icon-card option lists. fasteningStyle and pleatStyle drive layer
+  // composition (see buildLayers above); fit/legStyle/drape are data-only.
+  const fasteningOptions: IconChoiceOption<PantFasteningStyle>[] = fasteningStyles.map((style) => ({
+    value: style,
+    label: FASTENING_LABELS[style],
+    iconSrc: PANT_FASTENING_ICONS[style],
+  }));
+  const pleatOptions: IconChoiceOption<PantPleatStyle>[] = pleatStyles.map((style) => ({
+    value: style,
+    label: PLEAT_LABELS[style],
+    iconSrc: PANT_PLEAT_ICONS[style],
+  }));
+
+  // Data-only features below (no visual effect on the rendered PNG stack).
+  const fitValue: PantFit = (value.fit as PantFit | undefined) ?? 'normal';
+  const legValue: PantLegStyle = (value.legStyle as PantLegStyle | undefined) ?? 'straight';
+  const drapeValue: PantDrape = (value.drape as PantDrape | undefined) ?? 'none';
+
+  const fitOptions: IconChoiceOption<PantFit>[] = [
+    { value: 'slim',   label: PANT_FIT_LABELS.slim,   iconSrc: PANT_FIT_ICONS.slim   },
+    { value: 'normal', label: PANT_FIT_LABELS.normal, iconSrc: PANT_FIT_ICONS.normal },
+  ];
+  const legOptions: IconChoiceOption<PantLegStyle>[] = [
+    { value: 'straight', label: PANT_LEG_STYLE_LABELS.straight, iconSrc: PANT_LEG_STYLE_ICONS.straight },
+    { value: 'cuffed',   label: PANT_LEG_STYLE_LABELS.cuffed,   iconSrc: PANT_LEG_STYLE_ICONS.cuffed   },
+  ];
+  const drapeOptions: IconChoiceOption<PantDrape>[] = [
+    { value: 'none',  label: PANT_DRAPE_LABELS.none,  iconSrc: PANT_DRAPE_ICONS.none  },
+    { value: 'light', label: PANT_DRAPE_LABELS.light, iconSrc: PANT_DRAPE_ICONS.light },
+    { value: 'full',  label: PANT_DRAPE_LABELS.full,  iconSrc: PANT_DRAPE_ICONS.full  },
+  ];
+
   const styleBar = (
-    <div className="jc-optionBar">
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">Kapama Stili</span>
-        <div className="jc-optionButtons">
-          {fasteningStyles.map((style) => (
-            <button
-              key={style}
-              type="button"
-              className={value.fasteningStyle === style ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, fasteningStyle: style })}
-              disabled={readOnly}
-            >
-              {FASTENING_LABELS[style]}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">Pli Stili</span>
-        <div className="jc-optionButtons">
-          {pleatStyles.map((style) => (
-            <button
-              key={style}
-              type="button"
-              className={value.pleatStyle === style ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, pleatStyle: style })}
-              disabled={readOnly}
-            >
-              {PLEAT_LABELS[style]}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="icon-choice-stack">
+      <IconChoiceGroup<PantFasteningStyle>
+        label="Kapama Stili"
+        value={value.fasteningStyle}
+        options={fasteningOptions}
+        onChange={(next) => onChange({ ...value, fasteningStyle: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<PantPleatStyle>
+        label="Pile Stili"
+        value={value.pleatStyle}
+        options={pleatOptions}
+        onChange={(next) => onChange({ ...value, pleatStyle: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<PantFit>
+        label="Kesim"
+        value={fitValue}
+        options={fitOptions}
+        onChange={(next) => onChange({ ...value, fit: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<PantLegStyle>
+        label="Paça"
+        value={legValue}
+        options={legOptions}
+        onChange={(next) => onChange({ ...value, legStyle: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<PantDrape>
+        label="Pantolon Dökümü"
+        value={drapeValue}
+        options={drapeOptions}
+        onChange={(next) => onChange({ ...value, drape: next })}
+        disabled={readOnly}
+      />
     </div>
   );
 
@@ -245,6 +330,7 @@ export default function PantConfigurator({
           onError={() => console.error('Pantolon katmanı yüklenemedi:', layer.src)}
         />
       ))}
+      <PremiumViewerLoader active={viewerLoading} />
     </div>
   );
 

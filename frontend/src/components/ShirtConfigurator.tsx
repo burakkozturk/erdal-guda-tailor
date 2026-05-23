@@ -1,39 +1,40 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getFabrics } from '../api/fabricApi';
 import type { FabricResponse } from '../api/fabricApi';
-import type { ShirtConfig } from '../types/shirt';
+import type { ShirtConfig, ShirtFit } from '../types/shirt';
 import { ConfiguratorAccordion } from './ConfiguratorAccordion';
+import { IconChoiceGroup, type IconChoiceOption } from './IconChoiceCard';
+import {
+  SHIRT_COLLAR_ICONS,
+  SHIRT_CUFF_ICONS,
+  SHIRT_FIT_ICONS,
+} from '../data/configuratorIcons';
+import {
+  SHIRT_COLLAR_LABELS,
+  SHIRT_CUFF_LABELS,
+  SHIRT_FIT_LABELS,
+} from '../data/configuratorLabels';
+import { generatedLayerUrl } from '../data/assetUrls';
+import {
+  useBackgroundImagePreload,
+  useViewerImageLoading,
+} from '../hooks/useConfiguratorImageLoading';
 import './JacketConfigurator.css';
+import PremiumViewerLoader from './PremiumViewerLoader';
 
 // ---------------------------------------------------------------------------
 // Display names (Turkish)
 // ---------------------------------------------------------------------------
 
 const COLLAR_LABELS: Record<string, string> = {
-  'new-kent': 'New Kent',
-  'cutaway': 'Cutaway',
-  'kent-collar': 'Kent',
-  'long-collar': 'Uzun Yaka',
-  'button-down': 'Düğmeli',
-  'stand-up-collar': 'Dik Yaka',
-  'wing-collar': 'Kanatlı',
-  'rounded-collar': 'Yuvarlak',
-  'short-classic': 'Kısa Klasik',
-  'pinned-collar': 'Pimli',
+  ...SHIRT_COLLAR_LABELS,
 };
 
 const CUFF_LABELS: Record<string, string> = {
-  'single-cuff-1-button': 'Tekli 1 Düğme',
-  'single-cuff-2-buttons': 'Tekli 2 Düğme',
-  'one-button-cut': 'Kesik 1 Düğme',
-  'two-button-cut': 'Kesik 2 Düğme',
-  'rounded-1-button': 'Yuvarlak 1 Düğme',
-  'rounded-2-buttons': 'Yuvarlak 2 Düğme',
-  'squared-french-cuff': 'Kare Fransız',
-  'double-squared-french-cuff': 'Çift Kare Fransız',
-  'rounded-french-cuff': 'Yuvarlak Fransız',
-  'double-rounded-french-cuff': 'Çift Yuvarlak Fransız',
+  ...SHIRT_CUFF_LABELS,
 };
+
+const FABRIC_ASSET_VERSION = 4;
 
 // ---------------------------------------------------------------------------
 // Config shapes from /api/shirts/config
@@ -99,11 +100,10 @@ function buildLayers(
     const isShadow = filename.includes('sombra');
     if (layer.fabric) {
       if (!fabricKey) continue;
-      // e.g. /assets/shirts/generated/custom_my_fabric/base__z12000__body+button_close_standard.png
       result.push({
         key: layer.path,
         z: layer.z,
-        src: `/assets/shirts/generated/${fabricDir}/${filename}`,
+        src: generatedLayerUrl('shirts', fabricDir, filename, FABRIC_ASSET_VERSION),
         isShadow,
       });
     } else {
@@ -116,13 +116,6 @@ function buildLayers(
         isShadow,
       });
     }
-  }
-
-  if (result.length > 0) {
-    console.log(
-      '[ShirtConfigurator] layers built — first 4 srcs:',
-      result.slice(0, 4).map((l) => `z=${l.z} ${l.src}`),
-    );
   }
 
   return result;
@@ -204,6 +197,36 @@ export default function ShirtConfigurator({
     : [];
 
   const effectiveFabricKey = value.fabricKey || fabrics[0]?.key || '';
+  const viewerImageUrls = useMemo(() => layers.map((layer) => layer.src), [layers]);
+  const viewerLoading = useViewerImageLoading(viewerImageUrls);
+
+  const backgroundPreloadUrls = useMemo(() => {
+    if (!shirtConfig) return [];
+    return fabrics
+      .map((fabric) => fabric.key)
+      .filter((fabricKey) => fabricKey && fabricKey !== effectiveFabricKey)
+      .slice(0, 6)
+      .flatMap((fabricKey) => (
+        buildLayers(
+          shirtConfig,
+          value.collarStyle,
+          value.collarButtons,
+          value.cuffStyle,
+          fabricKey,
+        )
+          .filter((layer) => layer.src.includes('/generated/'))
+          .sort((a, b) => a.z - b.z)
+          .map((layer) => layer.src)
+      ));
+  }, [
+    effectiveFabricKey,
+    fabrics,
+    shirtConfig,
+    value.collarButtons,
+    value.collarStyle,
+    value.cuffStyle,
+  ]);
+  useBackgroundImagePreload(backgroundPreloadUrls);
 
   // ---------------------------------------------------------------------------
   // Reusable JSX blocks
@@ -241,61 +264,65 @@ export default function ShirtConfigurator({
     </div>
   ) : null;
 
+  // Icon-card option lists. Note: collarStyle/cuffStyle drive visual layer
+  // composition (see buildLayers above) — we ONLY restyle the inputs.
+  const collarOptions: IconChoiceOption<string>[] = collarStyles.map((style) => ({
+    value: style,
+    label: COLLAR_LABELS[style] ?? style,
+    iconSrc: SHIRT_COLLAR_ICONS[style],
+  }));
+  const cuffOptions: IconChoiceOption<string>[] = cuffStyles.map((style) => ({
+    value: style,
+    label: CUFF_LABELS[style] ?? style,
+    iconSrc: SHIRT_CUFF_ICONS[style],
+  }));
+  const collarButtonOptions: IconChoiceOption<'1' | '2'>[] = [
+    { value: '1', label: '1 Düğme', iconSrc: undefined, fallback: <span className="icon-choice-card-placeholder">1</span> },
+    { value: '2', label: '2 Düğme', iconSrc: undefined, fallback: <span className="icon-choice-card-placeholder">2</span> },
+  ];
+
+  // Data-only Fit (no visual effect).
+  const fitValue: ShirtFit = (value.fit as ShirtFit | undefined) ?? 'normal';
+  const fitOptions: IconChoiceOption<ShirtFit>[] = [
+    { value: 'slim',   label: SHIRT_FIT_LABELS.slim,   iconSrc: SHIRT_FIT_ICONS.slim   },
+    { value: 'normal', label: SHIRT_FIT_LABELS.normal, iconSrc: SHIRT_FIT_ICONS.normal },
+  ];
+
   const collarBar = (
-    <div className="jc-optionBar">
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">Yaka Stili</span>
-        <div className="jc-optionButtons">
-          {collarStyles.map((style) => (
-            <button
-              key={style}
-              type="button"
-              className={value.collarStyle === style ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, collarStyle: style })}
-              disabled={readOnly}
-            >
-              {COLLAR_LABELS[style] ?? style}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">Düğme Sayısı</span>
-        <div className="jc-optionButtons">
-          {(['1', '2'] as const).map((btn) => (
-            <button
-              key={btn}
-              type="button"
-              className={value.collarButtons === btn ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, collarButtons: btn })}
-              disabled={readOnly}
-            >
-              {btn} Düğme
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="icon-choice-stack">
+      <IconChoiceGroup<string>
+        label="Yaka Stili"
+        value={value.collarStyle}
+        options={collarOptions}
+        onChange={(next) => onChange({ ...value, collarStyle: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<'1' | '2'>
+        label="Düğme Sayısı"
+        value={value.collarButtons}
+        options={collarButtonOptions}
+        onChange={(next) => onChange({ ...value, collarButtons: next })}
+        disabled={readOnly}
+      />
     </div>
   );
 
   const cuffBar = (
-    <div className="jc-optionBar">
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">Manşet Stili</span>
-        <div className="jc-optionButtons">
-          {cuffStyles.map((style) => (
-            <button
-              key={style}
-              type="button"
-              className={value.cuffStyle === style ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, cuffStyle: style })}
-              disabled={readOnly}
-            >
-              {CUFF_LABELS[style] ?? style}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="icon-choice-stack">
+      <IconChoiceGroup<string>
+        label="Manşet Stili"
+        value={value.cuffStyle}
+        options={cuffOptions}
+        onChange={(next) => onChange({ ...value, cuffStyle: next })}
+        disabled={readOnly}
+      />
+      <IconChoiceGroup<ShirtFit>
+        label="Kesim"
+        value={fitValue}
+        options={fitOptions}
+        onChange={(next) => onChange({ ...value, fit: next })}
+        disabled={readOnly}
+      />
     </div>
   );
 
@@ -319,6 +346,7 @@ export default function ShirtConfigurator({
           onError={() => console.error('Gömlek katmanı yüklenemedi:', layer.src)}
         />
       ))}
+      <PremiumViewerLoader active={viewerLoading} />
     </div>
   );
 

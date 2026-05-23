@@ -172,7 +172,6 @@ export function CustomersPage() {
                   <th>Ad Soyad</th>
                   <th>Telefon</th>
                   <th>E-posta</th>
-                  <th>Meslek</th>
                   <th>Profil</th>
                   <th>Cinsiyet</th>
                   <th>Kayıt Tarihi</th>
@@ -187,7 +186,6 @@ export function CustomersPage() {
                     </td>
                     <td>{customer.phone}</td>
                     <td>{customer.email || '-'}</td>
-                    <td>{customer.occupation || '-'}</td>
                     <td>
                       <span className="profile-pill">{formatProfile(customer)}</span>
                     </td>

@@ -406,3 +406,124 @@
   background: var(--bg-elevated);
   border-color: var(--border);
 }
+
+/* -----------------------------------------------------------------------
+   Premium configurator sidebar skin
+   --------------------------------------------------------------------- */
+
+.configurator-sidebar .tc-root {
+  gap: 14px;
+}
+
+.configurator-sidebar .tc-fabricBar,
+.configurator-sidebar .tc-styleBar,
+.configurator-sidebar .tc-optionGroup,
+.configurator-sidebar .cfg-accordionContent .tc-fabricBar,
+.configurator-sidebar .cfg-accordionContent .tc-styleBar,
+.configurator-sidebar .cfg-accordionContent .tc-optionGroup {
+  padding: 14px;
+}
+
+.configurator-sidebar .tc-fabricCards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.configurator-sidebar .tc-fabricCard {
+  border: 1px solid rgba(201, 169, 110, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 26px rgba(0, 0, 0, 0.14);
+  color: #f0ece4;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.configurator-sidebar .tc-fabricCard:hover:not(:disabled) {
+  border-color: rgba(201, 169, 110, 0.44);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(201, 169, 110, 0.08) inset,
+    0 18px 34px rgba(0, 0, 0, 0.2);
+}
+
+.configurator-sidebar .tc-fabricCard.active {
+  border-color: #c9a96e;
+  background:
+    linear-gradient(180deg, rgba(201, 169, 110, 0.18), rgba(201, 169, 110, 0.06)),
+    rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(201, 169, 110, 0.58) inset,
+    0 0 28px rgba(201, 169, 110, 0.22);
+}
+
+.configurator-sidebar .tc-fabricSwatch {
+  height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.configurator-sidebar .tc-fabricLabel,
+.configurator-sidebar .tc-styleButton,
+.configurator-sidebar .tc-optionButton {
+  color: #f0ece4;
+}
+
+.configurator-sidebar .tc-fabricLabel {
+  font-size: 0.78rem;
+  font-weight: 760;
+}
+
+.configurator-sidebar .tc-styleButton,
+.configurator-sidebar .tc-optionButton {
+  border-color: rgba(201, 169, 110, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.configurator-sidebar .tc-styleButton:hover:not(:disabled),
+.configurator-sidebar .tc-optionButton:hover:not(:disabled) {
+  border-color: rgba(201, 169, 110, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.configurator-sidebar .tc-styleButton.active,
+.configurator-sidebar .tc-optionButton.active {
+  border-color: #c9a96e;
+  background: rgba(201, 169, 110, 0.16);
+  color: #f8f0dd;
+  box-shadow: 0 0 20px rgba(201, 169, 110, 0.2);
+}
+
+.configurator-sidebar .tc-styleButton::before {
+  border-color: rgba(201, 169, 110, 0.36);
+}
+
+.configurator-sidebar .tc-styleButton.active::before {
+  background: #c9a96e;
+  border-color: #c9a96e;
+}
+
+.configurator-viewer-panel .tc-viewer-standalone {
+  min-height: 100%;
+}
+
+.configurator-viewer-panel .tc-viewer-standalone .tc-viewer {
+  height: min(82vh, 900px);
+  max-width: min(92%, 680px);
+}
+
+@media (max-width: 1023px) {
+  .configurator-viewer-panel .tc-viewer-standalone .tc-viewer {
+    height: min(48vh, 540px);
+    max-width: min(92vw, 500px);
+  }
+}

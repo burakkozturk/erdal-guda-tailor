@@ -68,4 +68,12 @@ public class OrderResponse {
     private String pantPleatStyle;
     private String pantFabricKey;
     private String pantFabricLabel;
+
+    // Data-only fields (Fit, vent, paça, dökum, …) — see OrderRequest.
+    private String jacketFit;
+    private String jacketVent;
+    private String shirtFit;
+    private String pantFit;
+    private String pantLegStyle;
+    private String pantDrape;
 }

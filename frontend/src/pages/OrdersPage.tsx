@@ -19,12 +19,35 @@ import type { CurrencyType, Order, OrderPaymentStatus, OrderRequest } from '../t
 import type { ProductType } from '../types/production';
 import { getCurrencyLabel, getPaymentStatusLabel } from '../types/order';
 import { getProductTypeLabel } from '../types/production';
+import {
+  getConfiguratorLabel,
+  getJacketStyleLabel,
+  getPocketLabel,
+  JACKET_FIT_LABELS,
+  JACKET_LAPEL_WIDTH_LABELS,
+  JACKET_VENT_LABELS,
+  LAPEL_STYLE_LABELS,
+  PANT_DRAPE_LABELS,
+  PANT_FASTENING_LABELS,
+  PANT_FIT_LABELS,
+  PANT_LEG_STYLE_LABELS,
+  PANT_PLEAT_LABELS,
+  SHIRT_COLLAR_LABELS,
+  SHIRT_CUFF_LABELS,
+  SHIRT_FIT_LABELS,
+  TUXEDO_STYLE_LABELS,
+  VEST_LAPEL_SHAPE_LABELS,
+  VEST_LAPEL_WIDTH_LABELS,
+  VEST_STYLE_LABELS,
+} from '../data/configuratorLabels';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
-const productTypes: ProductType[] = ['SHIRT', 'JACKET', 'TROUSERS', 'VEST', 'SUIT', 'SMOKIN'];
+// Smokin (TUXEDO/SMOKIN) is intentionally excluded from the admin order
+// creation menu; it remains visible to public visitors only.
+const productTypes: ProductType[] = ['SHIRT', 'JACKET', 'TROUSERS', 'VEST', 'SUIT'];
 const currencies: CurrencyType[] = ['TRY', 'USD', 'EUR'];
 const paymentStatuses: OrderPaymentStatus[] = ['UNPAID', 'PAID'];
 
@@ -130,6 +153,75 @@ function formatMoney(value: number | null | undefined, currency: unknown) {
   }
 }
 
+function getConfiguratorSummaryItems(form: FormState): Array<{ label: string; value: string }> {
+  if ((form.productType === 'JACKET' || form.productType === 'SUIT') && form.jacketConfig) {
+    const config = form.jacketConfig;
+    const items = [
+      { label: 'Stil', value: getJacketStyleLabel(config.styleKey) },
+      { label: 'Yaka', value: getConfiguratorLabel(LAPEL_STYLE_LABELS, config.lapelStyle) },
+      { label: 'Genişlik', value: getConfiguratorLabel(JACKET_LAPEL_WIDTH_LABELS, config.lapelWidth) },
+      { label: 'Cep', value: getPocketLabel(config.pocketStyle) },
+      { label: 'Kesim', value: getConfiguratorLabel(JACKET_FIT_LABELS, config.fit ?? 'regular') },
+      { label: 'Yırtmaç', value: getConfiguratorLabel(JACKET_VENT_LABELS, config.vent ?? 'single') },
+    ];
+
+    if (form.productType === 'SUIT' && form.pantConfig) {
+      const pant = form.pantConfig;
+      items.push(
+        { label: 'Pantolon Bel', value: getConfiguratorLabel(PANT_FASTENING_LABELS, pant.fasteningStyle) },
+        { label: 'Pantolon Pile', value: getConfiguratorLabel(PANT_PLEAT_LABELS, pant.pleatStyle) },
+        { label: 'Pantolon Fit', value: getConfiguratorLabel(PANT_FIT_LABELS, pant.fit ?? 'normal') },
+        { label: 'Pantolon Paça', value: getConfiguratorLabel(PANT_LEG_STYLE_LABELS, pant.legStyle ?? 'straight') },
+        { label: 'Pantolon Döküm', value: getConfiguratorLabel(PANT_DRAPE_LABELS, pant.drape ?? 'none') },
+      );
+    }
+
+    return items;
+  }
+
+  if (form.productType === 'SHIRT' && form.shirtConfig) {
+    const config = form.shirtConfig;
+    return [
+      { label: 'Yaka', value: getConfiguratorLabel(SHIRT_COLLAR_LABELS, config.collarStyle) },
+      { label: 'Yaka Düğmesi', value: `${config.collarButtons} Düğme` },
+      { label: 'Manşet', value: getConfiguratorLabel(SHIRT_CUFF_LABELS, config.cuffStyle) },
+      { label: 'Kesim', value: getConfiguratorLabel(SHIRT_FIT_LABELS, config.fit ?? 'normal') },
+    ];
+  }
+
+  if (form.productType === 'SMOKIN' && form.tuxedoConfig) {
+    const config = form.tuxedoConfig;
+    return [
+      { label: 'Stil', value: getConfiguratorLabel(TUXEDO_STYLE_LABELS, config.style) },
+      { label: 'Yaka', value: getConfiguratorLabel(LAPEL_STYLE_LABELS, config.lapelStyle) },
+      { label: 'Genişlik', value: getConfiguratorLabel(JACKET_LAPEL_WIDTH_LABELS, config.lapelWidth) },
+      { label: 'Cep', value: getPocketLabel(config.pocketStyle) },
+    ];
+  }
+
+  if (form.productType === 'VEST' && form.vestConfig) {
+    const config = form.vestConfig;
+    return [
+      { label: 'Stil', value: getConfiguratorLabel(VEST_STYLE_LABELS, config.stylePrefix) },
+      { label: 'Yaka', value: getConfiguratorLabel(VEST_LAPEL_SHAPE_LABELS, config.lapelShape) },
+      { label: 'Genişlik', value: getConfiguratorLabel(VEST_LAPEL_WIDTH_LABELS, config.lapelWidth) },
+    ];
+  }
+
+  if (form.productType === 'TROUSERS' && form.pantConfig) {
+    const config = form.pantConfig;
+    return [
+      { label: 'Kapama', value: getConfiguratorLabel(PANT_FASTENING_LABELS, config.fasteningStyle) },
+      { label: 'Pile', value: getConfiguratorLabel(PANT_PLEAT_LABELS, config.pleatStyle) },
+      { label: 'Kesim', value: getConfiguratorLabel(PANT_FIT_LABELS, config.fit ?? 'normal') },
+      { label: 'Paça', value: getConfiguratorLabel(PANT_LEG_STYLE_LABELS, config.legStyle ?? 'straight') },
+      { label: 'Döküm', value: getConfiguratorLabel(PANT_DRAPE_LABELS, config.drape ?? 'none') },
+    ];
+  }
+
+  return [];
+}
+
 function parseVestLapelKey(key: string): { stylePrefix: VestStylePrefix; lapelWidth: VestLapelWidth; lapelShape: VestLapelShape } {
   if (key.endsWith('-shawl') || key.endsWith('-no')) {
     const lapelShape: VestLapelShape = key.endsWith('-no') ? 'no' : 'shawl';
@@ -150,6 +242,9 @@ function toForm(order: Order): FormState {
         lapelStyle: order.jacketLapelStyle ?? 'notch',
         lapelWidth: order.jacketLapelWidth ?? 'standard',
         pocketStyle: order.jacketPocketStyle ?? 'with_flap',
+        // Data-only — restore from persisted order if present.
+        fit:  (order.jacketFit  as JacketConfig['fit'])  ?? 'regular',
+        vent: (order.jacketVent as JacketConfig['vent']) ?? 'single',
         fabricKey: order.jacketFabricKey ?? '',
         fabricLabel: order.jacketFabricLabel ?? '',
       }
@@ -159,6 +254,7 @@ function toForm(order: Order): FormState {
         collarStyle: order.shirtCollarStyle ?? 'new-kent',
         collarButtons: (order.shirtCollarButtons as '1' | '2') ?? '1',
         cuffStyle: order.shirtCuffStyle ?? 'single-cuff-1-button',
+        fit: (order.shirtFit as ShirtConfig['fit']) ?? 'normal',
         fabricKey: order.shirtFabricKey ?? '',
         fabricLabel: order.shirtFabricLabel ?? '',
       }
@@ -180,12 +276,16 @@ function toForm(order: Order): FormState {
         fabricLabel: order.vestFabricLabel ?? '',
       }
     : null;
-  const pantConfig: PantConfig | null = order.pantFabricKey
+  const pantConfig: PantConfig | null = order.pantFabricKey || order.productType === 'SUIT'
     ? {
         fasteningStyle: (order.pantFasteningStyle as PantFasteningStyle) ?? 'centered',
         pleatStyle: (order.pantPleatStyle as PantPleatStyle) ?? 'none',
-        fabricKey: order.pantFabricKey ?? '',
-        fabricLabel: order.pantFabricLabel ?? '',
+        // Data-only — restore from persisted order.
+        fit:      (order.pantFit      as PantConfig['fit'])      ?? 'normal',
+        legStyle: (order.pantLegStyle as PantConfig['legStyle']) ?? 'straight',
+        drape:    (order.pantDrape    as PantConfig['drape'])    ?? 'none',
+        fabricKey: order.pantFabricKey ?? order.jacketFabricKey ?? DEFAULT_PANT_CONFIG.fabricKey,
+        fabricLabel: order.pantFabricLabel ?? order.jacketFabricLabel ?? DEFAULT_PANT_CONFIG.fabricLabel,
       }
     : null;
   return {
@@ -228,6 +328,9 @@ function toPayload(form: FormState): OrderRequest {
     payload.jacketPocketStyle = jc.pocketStyle;
     payload.jacketFabricKey = jc.fabricKey;
     payload.jacketFabricLabel = jc.fabricLabel;
+    // Data-only: Fit + Yırtmaç (does not influence rendered layers).
+    if (jc.fit)  payload.jacketFit  = jc.fit;
+    if (jc.vent) payload.jacketVent = jc.vent;
   }
   if (form.productType === 'SHIRT' && form.shirtConfig) {
     const sc = form.shirtConfig;
@@ -236,6 +339,8 @@ function toPayload(form: FormState): OrderRequest {
     payload.shirtCuffStyle = sc.cuffStyle;
     payload.shirtFabricKey = sc.fabricKey;
     payload.shirtFabricLabel = sc.fabricLabel;
+    // Data-only: Fit (no visual effect).
+    if (sc.fit) payload.shirtFit = sc.fit;
   }
   if (form.productType === 'SMOKIN' && form.tuxedoConfig) {
     const tc = form.tuxedoConfig;
@@ -258,6 +363,21 @@ function toPayload(form: FormState): OrderRequest {
     payload.pantPleatStyle     = pc.pleatStyle;
     payload.pantFabricKey      = pc.fabricKey;
     payload.pantFabricLabel    = pc.fabricLabel;
+    // Data-only: Fit / paça / dökum (no visual effect).
+    if (pc.fit)      payload.pantFit      = pc.fit;
+    if (pc.legStyle) payload.pantLegStyle = pc.legStyle;
+    if (pc.drape)    payload.pantDrape    = pc.drape;
+  }
+  // Suit (Takım Elbise) carries BOTH jacket + pant data-only fields.
+  if (form.productType === 'SUIT' && form.pantConfig) {
+    const pc = form.pantConfig;
+    payload.pantFasteningStyle = pc.fasteningStyle;
+    payload.pantPleatStyle     = pc.pleatStyle;
+    payload.pantFabricKey      = pc.fabricKey;
+    payload.pantFabricLabel    = pc.fabricLabel;
+    if (pc.fit)      payload.pantFit      = pc.fit;
+    if (pc.legStyle) payload.pantLegStyle = pc.legStyle;
+    if (pc.drape)    payload.pantDrape    = pc.drape;
   }
   return payload;
 }
@@ -358,7 +478,10 @@ export function OrdersPage() {
       shirtConfig: newType === 'SHIRT' ? (prev.shirtConfig ?? defaultShirtConfig) : null,
       tuxedoConfig: newType === 'SMOKIN' ? (prev.tuxedoConfig ?? defaultTuxedoConfig) : null,
       vestConfig: newType === 'VEST' ? (prev.vestConfig ?? DEFAULT_VEST_CONFIG) : prev.vestConfig,
-      pantConfig: newType === 'TROUSERS' ? (prev.pantConfig ?? DEFAULT_PANT_CONFIG) : prev.pantConfig,
+      pantConfig:
+        newType === 'TROUSERS' || newType === 'SUIT'
+          ? (prev.pantConfig ?? DEFAULT_PANT_CONFIG)
+          : prev.pantConfig,
     }));
     setError(null);
   }
@@ -469,7 +592,7 @@ export function OrdersPage() {
           ? (form.vestConfig ?? DEFAULT_VEST_CONFIG)
           : form.vestConfig,
       pantConfig:
-        form.productType === 'TROUSERS'
+        form.productType === 'TROUSERS' || form.productType === 'SUIT'
           ? (form.pantConfig ?? DEFAULT_PANT_CONFIG)
           : form.pantConfig,
     };
@@ -526,6 +649,14 @@ export function OrdersPage() {
   const tuxedoValue  = form.tuxedoConfig ?? defaultTuxedoConfig;
   const vestValue    = form.vestConfig   ?? DEFAULT_VEST_CONFIG;
   const pantValue    = form.pantConfig   ?? DEFAULT_PANT_CONFIG;
+  const configuratorSummaryItems = getConfiguratorSummaryItems({
+    ...form,
+    jacketConfig: (isJacket || isSuit) ? jacketValue : form.jacketConfig,
+    shirtConfig: isShirt ? shirtValue : form.shirtConfig,
+    tuxedoConfig: isTuxedo ? tuxedoValue : form.tuxedoConfig,
+    vestConfig: isVest ? vestValue : form.vestConfig,
+    pantConfig: (isTrousers || isSuit) ? pantValue : form.pantConfig,
+  });
   const onJacketChange  = (config: JacketConfig)  => setForm((prev) => ({ ...prev, jacketConfig: config }));
   const onShirtChange   = (config: ShirtConfig)   => setForm((prev) => ({ ...prev, shirtConfig: config }));
   const onTuxedoChange  = (config: TuxedoConfig)  => setForm((prev) => ({ ...prev, tuxedoConfig: config }));
@@ -800,55 +931,16 @@ export function OrdersPage() {
 
       {/* ── STEP 2: full-screen configurator overlay ── */}
       {showForm && wizardStep === 2 && (isJacket || isSuit || isShirt || isTuxedo || isVest || isTrousers) && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 100,
-            display: 'flex',
-          }}
-        >
+        <div className="configurator-overlay">
           {/* Left panel */}
-          <div
-            style={{
-              width: 320,
-              flexShrink: 0,
-              background: 'var(--bg-card)',
-              borderRight: '1px solid var(--border)',
-              display: 'flex',
-              flexDirection: 'column',
-              height: '100vh',
-              overflow: 'hidden',
-            }}
-          >
+          <div className="configurator-sidebar">
             {/* Panel header */}
-            <div
-              style={{
-                padding: '18px 20px',
-                borderBottom: '1px solid var(--border)',
-                flexShrink: 0,
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 14,
-                }}
-              >
+            <div className="configurator-sidebar-header">
+              <div className="configurator-sidebar-actions">
                 <button
                   type="button"
                   onClick={isReadOnly ? closeForm : () => setWizardStep(1)}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: 'var(--text-muted)',
-                    fontSize: 13,
-                    cursor: 'pointer',
-                    padding: 0,
-                    font: 'inherit',
-                  }}
+                  className="configurator-back-button"
                 >
                   ← {isReadOnly ? 'Kapat' : 'Geri'}
                 </button>
@@ -856,16 +948,7 @@ export function OrdersPage() {
                   <button
                     type="button"
                     onClick={() => setIsReadOnly(false)}
-                    style={{
-                      background: 'var(--bg-elevated)',
-                      border: '1px solid var(--border)',
-                      color: 'var(--text-muted)',
-                      borderRadius: 6,
-                      padding: '5px 12px',
-                      fontSize: 12,
-                      cursor: 'pointer',
-                      font: 'inherit',
-                    }}
+                    className="configurator-edit-button"
                   >
                     Düzenle
                   </button>
@@ -873,37 +956,31 @@ export function OrdersPage() {
               </div>
 
               {/* Order summary */}
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-faint)',
-                }}
-              >
+              <p className="configurator-kicker">
                 {editingOrder ? editingOrder.orderNumber : 'Yeni Sipariş'} · Adım 2/2
               </p>
-              <p
-                style={{
-                  margin: '5px 0 2px',
-                  fontSize: 15,
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                }}
-              >
+              <p className="configurator-customer">
                 {selectedCustomer
                   ? `${selectedCustomer.firstName} ${selectedCustomer.lastName}`
                   : '—'}
               </p>
-              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>
+              <p className="configurator-summary">
                 {getProductTypeLabel(form.productType)} · {formPricePreview}
               </p>
+              {configuratorSummaryItems.length > 0 && (
+                <div className="configurator-feature-list" aria-label="Sipariş özellikleri">
+                  {configuratorSummaryItems.map((item) => (
+                    <span className="configurator-feature-pill" key={`${item.label}-${item.value}`}>
+                      <small>{item.label}</small>
+                      <strong>{item.value}</strong>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Configurator controls — scrollable */}
-            <div style={{ flex: 1, overflowY: 'auto' }}>
+            <div className="configurator-scroll">
               {isJacket && (
                 <JacketConfigurator
                   mode="controls-all"
@@ -917,6 +994,8 @@ export function OrdersPage() {
                   mode="controls-all"
                   value={jacketValue}
                   onChange={onJacketChange}
+                  pantValue={pantValue}
+                  onPantChange={onPantChange}
                   readOnly={isReadOnly}
                 />
               )}
@@ -956,17 +1035,7 @@ export function OrdersPage() {
           </div>
 
           {/* Right panel — viewer */}
-          <div
-            style={{
-              flex: 1,
-              position: 'relative',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'var(--bg)',
-              overflow: 'hidden',
-            }}
-          >
+          <div className="configurator-viewer-panel">
             {isJacket && (
               <JacketConfigurator
                 mode="viewer-only"
@@ -980,6 +1049,8 @@ export function OrdersPage() {
                 mode="viewer-only"
                 value={jacketValue}
                 onChange={onJacketChange}
+                pantValue={pantValue}
+                onPantChange={onPantChange}
                 viewerBackground={viewerBg}
               />
             )}
@@ -1017,22 +1088,7 @@ export function OrdersPage() {
             )}
 
             {/* Background color picker */}
-            <div
-              style={{
-                position: 'absolute',
-                top: 12,
-                right: 12,
-                zIndex: 10,
-                display: 'flex',
-                gap: 8,
-                alignItems: 'center',
-                background: 'rgba(0,0,0,0.4)',
-                backdropFilter: 'blur(8px)',
-                WebkitBackdropFilter: 'blur(8px)',
-                borderRadius: 999,
-                padding: '8px 12px',
-              }}
-            >
+            <div className="configurator-bg-picker">
               {BG_PRESETS.map((preset) => {
                 const isSelected = viewerBg === preset.value;
                 return (
@@ -1062,20 +1118,7 @@ export function OrdersPage() {
 
             {/* Step-2 error */}
             {error && (
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: isReadOnly ? 24 : 90,
-                  right: 24,
-                  maxWidth: 320,
-                  padding: '10px 14px',
-                  background: 'rgba(224,85,85,0.12)',
-                  border: '1px solid rgba(224,85,85,0.3)',
-                  borderRadius: 8,
-                  color: 'var(--danger)',
-                  fontSize: 13,
-                }}
-              >
+              <div className={isReadOnly ? 'configurator-error read-only' : 'configurator-error'}>
                 {error}
               </div>
             )}
@@ -1086,23 +1129,7 @@ export function OrdersPage() {
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => void doSave()}
-                style={{
-                  position: 'absolute',
-                  bottom: 24,
-                  right: 24,
-                  background: 'var(--accent)',
-                  color: 'var(--accent-text)',
-                  border: 'none',
-                  borderRadius: 10,
-                  padding: '14px 28px',
-                  fontSize: 15,
-                  fontWeight: 600,
-                  cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 20px rgba(201, 169, 110, 0.4)',
-                  opacity: isSubmitting ? 0.7 : 1,
-                  font: 'inherit',
-                  transition: 'opacity 0.15s',
-                }}
+                className="configurator-save-button"
               >
                 {isSubmitting
                   ? 'Kaydediliyor...'

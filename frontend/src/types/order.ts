@@ -62,6 +62,13 @@ export type Order = {
   pantPleatStyle?: string | null;
   pantFabricKey?: string | null;
   pantFabricLabel?: string | null;
+  // Data-only configurator fields — see backend Order entity.
+  jacketFit?: string | null;
+  jacketVent?: string | null;
+  shirtFit?: string | null;
+  pantFit?: string | null;
+  pantLegStyle?: string | null;
+  pantDrape?: string | null;
 };
 
 export type OrderRequest = {
@@ -101,6 +108,13 @@ export type OrderRequest = {
   pantPleatStyle?: string;
   pantFabricKey?: string;
   pantFabricLabel?: string;
+  // Data-only configurator fields.
+  jacketFit?: string;
+  jacketVent?: string;
+  shirtFit?: string;
+  pantFit?: string;
+  pantLegStyle?: string;
+  pantDrape?: string;
 };
 
 export function getOrderStatusLabel(status: OrderStatus) {

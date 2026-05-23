@@ -17,16 +17,32 @@ const pageTitles: Record<string, string> = {
   '/admin/settings': 'Ayarlar',
 };
 
-export function Topbar() {
+type TopbarProps = {
+  onMenuClick?: () => void;
+};
+
+export function Topbar({ onMenuClick }: TopbarProps) {
   const location = useLocation();
   const { user } = useAuth();
   const title = pageTitles[location.pathname] ?? 'Atölye Yönetimi';
 
   return (
     <header className="topbar">
-      <div>
-        <span className="eyebrow">Admin Çalışma Alanı</span>
-        <h1>{title}</h1>
+      <div className="topbar-title-row">
+        <button
+          type="button"
+          className="mobile-menu-button"
+          aria-label="Admin menüsünü aç"
+          onClick={onMenuClick}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <div>
+          <span className="eyebrow">Admin Çalışma Alanı</span>
+          <h1>{title}</h1>
+        </div>
       </div>
       <div className="topbar-actions">
         <span className="workspace-chip">

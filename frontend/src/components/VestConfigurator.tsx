@@ -4,28 +4,43 @@ import type { FabricResponse } from '../api/fabricApi';
 import type { VestConfig, VestLapelShape, VestLapelWidth, VestStylePrefix } from '../types/vest';
 import { vestLapelKey } from '../types/vest';
 import { ConfiguratorAccordion } from './ConfiguratorAccordion';
+import { IconChoiceGroup, type IconChoiceOption } from './IconChoiceCard';
+import { VEST_LAPEL_SHAPE_ICONS, VEST_STYLE_ICONS } from '../data/configuratorIcons';
+import {
+  VEST_LAPEL_SHAPE_LABELS,
+  VEST_LAPEL_WIDTH_LABELS,
+  VEST_STYLE_LABELS,
+} from '../data/configuratorLabels';
+import { generatedLayerUrl } from '../data/assetUrls';
+import {
+  useBackgroundImagePreload,
+  useViewerImageLoading,
+} from '../hooks/useConfiguratorImageLoading';
 import './JacketConfigurator.css';
+import PremiumViewerLoader from './PremiumViewerLoader';
+
+const FABRIC_ASSET_VERSION = 4;
 
 // ---------------------------------------------------------------------------
 // Display labels (Turkish)
 // ---------------------------------------------------------------------------
 
 const STYLE_OPTIONS: { value: VestStylePrefix; label: string }[] = [
-  { value: 'single-4btn', label: 'Tek Sıra 4 Düğme' },
-  { value: 'single-5btn', label: 'Tek Sıra 5 Düğme' },
-  { value: 'double-6btn', label: 'Çift Sıra 6 Düğme' },
+  { value: 'single-4btn', label: VEST_STYLE_LABELS['single-4btn'] },
+  { value: 'single-5btn', label: VEST_STYLE_LABELS['single-5btn'] },
+  { value: 'double-6btn', label: VEST_STYLE_LABELS['double-6btn'] },
 ];
 
 const WIDTH_OPTIONS: { value: VestLapelWidth; label: string }[] = [
-  { value: 'narrow', label: 'Dar'  },
-  { value: 'medium', label: 'Orta' },
+  { value: 'narrow', label: VEST_LAPEL_WIDTH_LABELS.narrow },
+  { value: 'medium', label: VEST_LAPEL_WIDTH_LABELS.medium },
 ];
 
 const SHAPE_OPTIONS: { value: VestLapelShape; label: string }[] = [
-  { value: 'notch', label: 'Notch'   },
-  { value: 'peak',  label: 'Peak'    },
-  { value: 'shawl', label: 'Şal'     },
-  { value: 'no',    label: 'Yakasız' },
+  { value: 'notch', label: VEST_LAPEL_SHAPE_LABELS.notch },
+  { value: 'peak',  label: VEST_LAPEL_SHAPE_LABELS.peak },
+  { value: 'shawl', label: VEST_LAPEL_SHAPE_LABELS.shawl },
+  { value: 'no',    label: VEST_LAPEL_SHAPE_LABELS.no },
 ];
 
 // ---------------------------------------------------------------------------
@@ -92,8 +107,11 @@ function buildLayers(
     const filename = layer.path.split('/').pop() ?? '';
     if (layer.fabric) {
       if (!fabricKey) continue;
-      // Generated: /assets/vest/generated/{fabricDir}/{filename}
-      result.push({ key: layer.path, z: layer.z, src: `/assets/vest/generated/${fabricDir}/${filename}` });
+      result.push({
+        key: layer.path,
+        z: layer.z,
+        src: generatedLayerUrl('vest', fabricDir, filename, FABRIC_ASSET_VERSION),
+      });
     } else {
       // Static: /assets/vest/{path-without-leading-"vest/"}
       const relativePath = layer.path.replace(/^vest\//, '');
@@ -167,6 +185,23 @@ export default function VestConfigurator({
   }, [vestConfig, value.stylePrefix, value.lapelWidth, value.lapelShape, value.fabricKey]);
 
   const effectiveFabricKey = value.fabricKey || fabrics[0]?.fabricId || '';
+  const viewerImageUrls = useMemo(() => layers.map((layer) => layer.src), [layers]);
+  const viewerLoading = useViewerImageLoading(viewerImageUrls);
+
+  const backgroundPreloadUrls = useMemo(() => {
+    if (!vestConfig) return [];
+    return fabrics
+      .map((fabric) => fabric.fabricId)
+      .filter((fabricId) => fabricId && fabricId !== effectiveFabricKey)
+      .slice(0, 6)
+      .flatMap((fabricId) => (
+        buildLayers(vestConfig, value.stylePrefix, vestLapelKey(value), fabricId)
+          .filter((layer) => layer.src.includes('/generated/'))
+          .sort((a, b) => a.z - b.z)
+          .map((layer) => layer.src)
+      ));
+  }, [effectiveFabricKey, fabrics, value, vestConfig]);
+  useBackgroundImagePreload(backgroundPreloadUrls);
 
   // ---------------------------------------------------------------------------
   // Reusable JSX blocks
@@ -204,58 +239,50 @@ export default function VestConfigurator({
     </div>
   ) : null;
 
+  // All Vest selectors here drive visual layer composition (vestLapelKey).
+  // No data-only fields on Vest — only restyle the input UI.
+  const styleOptions: IconChoiceOption<VestStylePrefix>[] = STYLE_OPTIONS.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+    iconSrc: VEST_STYLE_ICONS[opt.value],
+  }));
+  const widthOptions: IconChoiceOption<VestLapelWidth>[] = WIDTH_OPTIONS.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+    iconSrc: undefined,
+    fallback: <span className="icon-choice-card-placeholder">{opt.label.slice(0, 2)}</span>,
+  }));
+  const shapeOptions: IconChoiceOption<VestLapelShape>[] = SHAPE_OPTIONS.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+    iconSrc: VEST_LAPEL_SHAPE_ICONS[opt.value],
+  }));
+
   const styleBar = (
-    <div className="jc-optionBar">
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">STİL</span>
-        <div className="jc-optionButtons">
-          {STYLE_OPTIONS.map(({ value: v, label }) => (
-            <button
-              key={v}
-              type="button"
-              className={value.stylePrefix === v ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, stylePrefix: v })}
-              disabled={readOnly}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="icon-choice-stack">
+      <IconChoiceGroup<VestStylePrefix>
+        label="Stil"
+        value={value.stylePrefix}
+        options={styleOptions}
+        onChange={(next) => onChange({ ...value, stylePrefix: next })}
+        disabled={readOnly}
+      />
       {value.lapelShape !== 'shawl' && value.lapelShape !== 'no' && (
-        <div className="jc-optionGroup">
-          <span className="jc-optionGroupLabel">YAKA GENİŞLİĞİ</span>
-          <div className="jc-optionButtons">
-            {WIDTH_OPTIONS.map(({ value: v, label }) => (
-              <button
-                key={v}
-                type="button"
-                className={value.lapelWidth === v ? 'jc-optionButton active' : 'jc-optionButton'}
-                onClick={() => onChange({ ...value, lapelWidth: v })}
-                disabled={readOnly}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <IconChoiceGroup<VestLapelWidth>
+          label="Yaka Genişliği"
+          value={value.lapelWidth}
+          options={widthOptions}
+          onChange={(next) => onChange({ ...value, lapelWidth: next })}
+          disabled={readOnly}
+        />
       )}
-      <div className="jc-optionGroup">
-        <span className="jc-optionGroupLabel">YAKA</span>
-        <div className="jc-optionButtons">
-          {SHAPE_OPTIONS.map(({ value: v, label }) => (
-            <button
-              key={v}
-              type="button"
-              className={value.lapelShape === v ? 'jc-optionButton active' : 'jc-optionButton'}
-              onClick={() => onChange({ ...value, lapelShape: v })}
-              disabled={readOnly}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <IconChoiceGroup<VestLapelShape>
+        label="Yaka"
+        value={value.lapelShape}
+        options={shapeOptions}
+        onChange={(next) => onChange({ ...value, lapelShape: next })}
+        disabled={readOnly}
+      />
     </div>
   );
 
@@ -272,6 +299,7 @@ export default function VestConfigurator({
           onError={() => console.error('Yelek katmanı yüklenemedi:', layer.src)}
         />
       ))}
+      <PremiumViewerLoader active={viewerLoading} />
     </div>
   );
 

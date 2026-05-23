@@ -3,6 +3,7 @@ import shirtImage from '../assets/imgs/erdalguda-5.jpg';
 import suitImage from '../assets/imgs/erdalguda-10.jpg';
 import trouserImage from '../assets/imgs/erdalguda-7.jpg';
 import vestImage from '../assets/imgs/erdalguda-8.jpg';
+import tuxedoImage from '../assets/imgs/erdalguda-11.jpg';
 
 export type Product = {
   id: string;
@@ -58,5 +59,14 @@ export const products: Product[] = [
       'Takım elbise süreci, ceket ve pantolonun aynı dilde konuşmasını hedefler. Kalıp uyumu, kumaş seçimi, prova notları ve son teslim detayları bütünlüklü şekilde yönetilir.',
     image: suitImage,
     features: ['Ceket-pantolon bütünlüğü', 'Kalıp uyumu', 'Özel dikim prova süreci'],
+  },
+  {
+    id: 'smokin',
+    title: 'Smokin',
+    shortDescription: 'Davet ve gece etkinlikleri için sivri/şal yaka, ipek detaylı smokin.',
+    longDescription:
+      'Smokin, gece etiketinin gerektirdiği keskin siluet ile rahat hareket alanını dengeleyen özel bir terzilik çalışmasıdır. İpek satin yaka, kemerli pantolon ve geleneksel düğme yerleşimi, davet temasına göre kişiselleştirilir.',
+    image: tuxedoImage,
+    features: ['Sivri veya şal yaka', 'İpek satin yaka kaplaması', 'Kemerli pantolon ve kuşak detayı'],
   },
 ];

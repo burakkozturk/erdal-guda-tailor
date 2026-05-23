@@ -1,10 +1,11 @@
-import { PagePlaceholder } from './PagePlaceholder';
+import { ComingSoon } from '../components/ComingSoon';
 
 export function PaymentsPage() {
   return (
-    <PagePlaceholder
-      title="Ödemeler"
-      description="Ödeme durumları, bakiyeler ve işlem kayıtları burada izlenecektir."
+    <ComingSoon
+      eyebrow="Ödemeler"
+      title="Ödeme Takip Modülü"
+      description="Müşteri ödemelerinin, ön ödemelerin ve teslim sonrası kalan bakiyenin tek ekrandan takip edilebileceği modül üzerinde çalışıyoruz. Çok yakında devrede olacak."
     />
   );
 }
